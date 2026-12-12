@@ -259,7 +259,7 @@
       }
 
       function updatePreviewCompactState() {
-        const compact = app.getBoundingClientRect().top < 0;
+        const compact = $('livePreviewPanel').getBoundingClientRect().top <= 0;
         $('qrPreviewDetails').classList.toggle('d-none', compact);
         $('qrCompactImage').classList.toggle('d-none', !compact || !state.generated);
       }
