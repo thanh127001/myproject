@@ -259,6 +259,7 @@
         if (button) setType(button.dataset.type);
       });
       $('generateButton').addEventListener('click', generate);
+      $('resetButton').addEventListener('click', reset);
       $('clearButton').addEventListener('click', () => {
         reset();
         setStatus('Content cleared', false);
