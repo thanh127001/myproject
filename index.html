@@ -75,13 +75,12 @@
                   <div class="small-help mt-2">PNG with a transparent background works best. Maximum file size: 2 MB.</div>
                 </div>
                 <div class="col-12 col-sm-4">
-                  <label for="qrLogoSize" class="form-label fw-semibold">Logo size</label>
-                  <select id="qrLogoSize" class="form-select">
-                    <option value="15">Small (15%)</option>
-                    <option value="18">Medium (18%)</option>
-                    <option value="20" selected>Large (20%)</option>
-                    <option value="22">Extra large (22%)</option>
-                  </select>
+                  <label for="qrLogoArea" class="form-label fw-semibold d-flex justify-content-between"><span>Display area</span><output id="qrLogoAreaValue">20%</output></label>
+                  <input id="qrLogoArea" class="form-range" type="range" min="10" max="30" step="1" value="20">
+                  <label for="qrLogoImageSize" class="form-label fw-semibold d-flex justify-content-between mt-3"><span>Image size</span><output id="qrLogoImageSizeValue">100%</output></label>
+                  <input id="qrLogoImageSize" class="form-range" type="range" min="50" max="200" step="5" value="100">
+                  <label for="qrLogoRadius" class="form-label fw-semibold d-flex justify-content-between mt-3"><span>Border radius</span><output id="qrLogoRadiusValue">18%</output></label>
+                  <input id="qrLogoRadius" class="form-range" type="range" min="0" max="50" step="1" value="18">
                 </div>
                 <div class="col-12 d-flex align-items-center gap-3" id="qrLogoPreviewRow" hidden>
                   <img id="qrLogoPreview" alt="Selected logo preview" class="border rounded-3 p-1" style="width:64px;height:64px;object-fit:contain;background:#fff">
