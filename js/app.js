@@ -239,6 +239,7 @@
           else input.value = '';
         });
         $('urlInput').value = 'https://example.com';
+        $('textCount').textContent = '0 / 2500';
         $('qrSize').value = '384'; $('qrMargin').value = '2'; $('qrLevel').value = 'M';
         $('wifiSecurity').value = 'WPA';
         $('qrLogoInput').value = ''; resetLogoSettings();
@@ -258,10 +259,8 @@
       $('generateButton').addEventListener('click', generate);
       $('resetButton').addEventListener('click', reset);
       $('clearButton').addEventListener('click', () => {
-        const active = app.querySelector('[data-form="' + state.type + '"]');
-        if (active) active.querySelectorAll('input:not([type=color]):not([type=checkbox]), textarea').forEach((field) => { field.value = ''; });
-        if (state.type === 'url') $('urlInput').value = '';
-        setError(''); setStatus('Content cleared', false);
+        reset();
+        setStatus('Content cleared', false);
       });
       ['qrSize', 'qrMargin', 'qrForeground', 'qrBackground', 'qrLevel'].forEach((id) => {
         $(id).addEventListener('change', () => { if (state.generated) generate(); });
