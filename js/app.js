@@ -60,33 +60,49 @@
         }
       }
 
+      function getLogoSettings() {
+        return {
+          area: Number($('qrLogoArea').value) / 100,
+          imageScale: Number($('qrLogoImageSize').value) / 100,
+          radius: Number($('qrLogoRadius').value) / 100
+        };
+      }
+
+      function updateLogoSliderLabels() {
+        $('qrLogoAreaValue').textContent = $('qrLogoArea').value + '%';
+        $('qrLogoImageSizeValue').textContent = $('qrLogoImageSize').value + '%';
+        $('qrLogoRadiusValue').textContent = $('qrLogoRadius').value + '%';
+      }
+
+      function resetLogoSettings() {
+        $('qrLogoArea').value = '20';
+        $('qrLogoImageSize').value = '100';
+        $('qrLogoRadius').value = '18';
+        updateLogoSliderLabels();
+      }
+
       function drawLogoOnCanvas() {
         if (!state.logoImage) return;
         const size = canvas.width;
-        const logoSize = size * Number($('qrLogoSize').value) / 100;
-        const padding = logoSize * 0.18;
-        const boxSize = logoSize + padding * 2;
-        const x = (size - boxSize) / 2;
-        const y = (size - boxSize) / 2;
+        const settings = getLogoSettings();
+        const area = size * settings.area;
+        const x = (size - area) / 2;
+        const y = (size - area) / 2;
+        const radius = area * settings.radius;
         const ctx = canvas.getContext('2d');
-        const radius = boxSize * 0.16;
         ctx.save();
         ctx.fillStyle = '#ffffff';
         ctx.beginPath();
-        ctx.moveTo(x + radius, y);
-        ctx.arcTo(x + boxSize, y, x + boxSize, y + boxSize, radius);
-        ctx.arcTo(x + boxSize, y + boxSize, x, y + boxSize, radius);
-        ctx.arcTo(x, y + boxSize, x, y, radius);
-        ctx.arcTo(x, y, x + boxSize, y, radius);
-        ctx.closePath();
+        ctx.roundRect(x, y, area, area, radius);
         ctx.fill();
-        const scale = Math.min(logoSize / state.logoImage.naturalWidth, logoSize / state.logoImage.naturalHeight);
-        const width = state.logoImage.naturalWidth * scale;
-        const height = state.logoImage.naturalHeight * scale;
-        ctx.drawImage(state.logoImage, (size - width) / 2, (size - height) / 2, width, height);
+        ctx.beginPath();
+        ctx.roundRect(x, y, area, area, radius);
+        ctx.clip();
+        const imageWidth = area * settings.imageScale;
+        const imageHeight = imageWidth * state.logoImage.naturalHeight / state.logoImage.naturalWidth;
+        ctx.drawImage(state.logoImage, (size - imageWidth) / 2, (size - imageHeight) / 2, imageWidth, imageHeight);
         ctx.restore();
       }
-
       function loadLogo(dataUrl) {
         return new Promise((resolve, reject) => {
           const image = new Image();
@@ -118,7 +134,8 @@
           setStatus('Generated', true);
         } catch (error) {
           state.generated = false;
-          setActionsEnabled(false);
+          updateLogoSliderLabels();
+      setActionsEnabled(false);
           setStatus('Needs attention', false);
           setError(error.message || 'Unable to generate the QR code. Please check your input.');
         }
@@ -155,26 +172,39 @@
             errorCorrectionLevel: state.logoImage ? 'H' : $('qrLevel').value,
             color: { dark: $('qrForeground').value, light: $('qrBackground').value }
           });
-          if (state.logoDataUrl) {
+          if (state.logoImage) {
             const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
             const root = doc.documentElement;
             const vb = (root.getAttribute('viewBox') || '0 0 100 100').split(/[ ,]+/).map(Number);
-            const logoSize = Math.min(vb[2], vb[3]) * Number($('qrLogoSize').value) / 100;
-            const pad = logoSize * 0.18;
-            const box = logoSize + pad * 2;
-            const x = vb[0] + (vb[2] - box) / 2;
-            const y = vb[1] + (vb[3] - box) / 2;
+            const settings = getLogoSettings();
+            const area = Math.min(vb[2], vb[3]) * settings.area;
+            const boxX = vb[0] + (vb[2] - area) / 2;
+            const boxY = vb[1] + (vb[3] - area) / 2;
+            const radius = area * settings.radius;
+            const imageWidth = area * settings.imageScale;
+            const imageHeight = imageWidth * state.logoImage.naturalHeight / state.logoImage.naturalWidth;
+            const imageX = vb[0] + (vb[2] - imageWidth) / 2;
+            const imageY = vb[1] + (vb[3] - imageHeight) / 2;
             const ns = 'http://www.w3.org/2000/svg';
+            const clipId = 'qr-center-logo-clip';
+            const defs = doc.createElementNS(ns, 'defs');
+            const clip = doc.createElementNS(ns, 'clipPath');
+            clip.setAttribute('id', clipId);
+            const clipRect = doc.createElementNS(ns, 'rect');
+            clipRect.setAttribute('x', boxX); clipRect.setAttribute('y', boxY);
+            clipRect.setAttribute('width', area); clipRect.setAttribute('height', area);
+            clipRect.setAttribute('rx', radius);
+            clip.appendChild(clipRect); defs.appendChild(clip); root.appendChild(defs);
             const back = doc.createElementNS(ns, 'rect');
-            back.setAttribute('x', x); back.setAttribute('y', y);
-            back.setAttribute('width', box); back.setAttribute('height', box);
-            back.setAttribute('rx', box * 0.16); back.setAttribute('fill', '#ffffff');
+            back.setAttribute('x', boxX); back.setAttribute('y', boxY);
+            back.setAttribute('width', area); back.setAttribute('height', area);
+            back.setAttribute('rx', radius); back.setAttribute('fill', '#ffffff');
             const logo = doc.createElementNS(ns, 'image');
             logo.setAttribute('href', state.logoDataUrl);
-            logo.setAttribute('x', vb[0] + (vb[2] - logoSize) / 2);
-            logo.setAttribute('y', vb[1] + (vb[3] - logoSize) / 2);
-            logo.setAttribute('width', logoSize); logo.setAttribute('height', logoSize);
-            logo.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+            logo.setAttribute('x', imageX); logo.setAttribute('y', imageY);
+            logo.setAttribute('width', imageWidth); logo.setAttribute('height', imageHeight);
+            logo.setAttribute('preserveAspectRatio', 'none');
+            logo.setAttribute('clip-path', 'url(#' + clipId + ')');
             root.appendChild(back); root.appendChild(logo);
             svg = new XMLSerializer().serializeToString(root);
           }
@@ -211,7 +241,7 @@
         $('urlInput').value = 'https://example.com';
         $('qrSize').value = '384'; $('qrMargin').value = '2'; $('qrLevel').value = 'M';
         $('wifiSecurity').value = 'WPA';
-        $('qrLogoInput').value = ''; $('qrLogoSize').value = '20';
+        $('qrLogoInput').value = ''; resetLogoSettings();
         state.logoDataUrl = ''; state.logoImage = null;
         $('qrLogoPreview').removeAttribute('src'); $('qrLogoPreviewRow').hidden = true;
         setType('url');
@@ -253,6 +283,7 @@
             reader.readAsDataURL(file);
           });
           const image = await loadLogo(dataUrl);
+          resetLogoSettings();
           state.logoDataUrl = dataUrl; state.logoImage = image;
           $('qrLogoPreview').src = dataUrl; $('qrLogoPreviewRow').hidden = false;
           setError('');
@@ -264,7 +295,9 @@
         $('qrLogoPreviewRow').hidden = true; state.logoDataUrl = ''; state.logoImage = null;
         if (state.generated) await generate();
       });
-      $('qrLogoSize').addEventListener('change', () => { if (state.generated) generate(); });
+      ['qrLogoArea', 'qrLogoImageSize', 'qrLogoRadius'].forEach((id) => {
+        $(id).addEventListener('input', () => { updateLogoSliderLabels(); if (state.generated) generate(); });
+      });
       buttons.png.addEventListener('click', downloadPng);
       buttons.svg.addEventListener('click', downloadSvg);
       buttons.copy.addEventListener('click', copyImage);
