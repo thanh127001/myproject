@@ -81,7 +81,6 @@
               </div>
             </div>
             <div class="d-flex flex-wrap align-items-center gap-2 mt-4">
-              <button type="button" class="btn btn-primary px-4" id="generateButton">Generate QR code</button>
               <button type="button" class="btn btn-outline-secondary" id="clearButton">Clear content</button>
             </div>
             <div id="errorMessage" class="alert alert-danger mt-3 mb-0 py-2" role="alert" hidden></div>
@@ -95,7 +94,7 @@
               <span class="badge text-bg-success-subtle border border-success-subtle text-success-emphasis" id="statusBadge">Ready</span>
             </div>
             <div class="d-flex align-items-center justify-content-center overflow-auto bg-body-tertiary rounded p-3" id="qrStage" aria-live="polite">
-              <div class="text-secondary text-center" id="emptyPreview"><div class="display-1 mb-3"><i class="bi bi-qr-code" aria-hidden="true"></i></div><div class="fw-semibold text-dark">Your QR code will appear here</div><p class="small mb-0 mt-1">Choose a content type, enter your details and generate your code.</p></div>
+              <div class="text-secondary text-center" id="emptyPreview"><div class="display-1 mb-3"><i class="bi bi-qr-code" aria-hidden="true"></i></div><div class="fw-semibold text-dark">Your QR code will appear here</div><p class="small mb-0 mt-1">Choose a content type and enter your details to create a QR code automatically.</p></div>
               <canvas id="qrCanvas" class="border rounded bg-white" width="1" height="1" hidden aria-label="Generated QR code"></canvas>
             </div>
             <div class="mt-3">
