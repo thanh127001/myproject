@@ -6,6 +6,7 @@
 
   const $ = (id) => app.querySelector('#' + id);
   const state = {
+    mode: 'generate',
     type: 'url',
     content: '',
     generated: false,
@@ -14,6 +15,8 @@
     generationId: 0
   };
   const PREVIEW_SIZE = 1024;
+  let cameraStream = null;
+  let cameraFrame = null;
   const canvas = $('qrCanvas');
   const buttons = {
     png: $('downloadPngButton'),
@@ -182,6 +185,171 @@
     }
   }
 
+  function stopCamera() {
+    if (cameraFrame !== null) cancelAnimationFrame(cameraFrame);
+    cameraFrame = null;
+    if (cameraStream) cameraStream.getTracks().forEach(track => track.stop());
+    cameraStream = null;
+    $('scanVideo').srcObject = null;
+    $('cameraContainer').hidden = true;
+    $('startCameraButton').disabled = false;
+  }
+
+  function resetGenerateMode() {
+    stopCamera();
+    $('urlInput').value = 'https://example.com';
+    $('textInput').value = '';
+    $('wifiName').value = '';
+    $('wifiPassword').value = '';
+    $('wifiSecurity').value = 'WPA';
+    $('wifiHidden').checked = false;
+    $('textCount').textContent = '0 / 2500';
+    $('qrSize').value = '512';
+    $('qrMargin').value = '2';
+    $('qrForeground').value = '#171923';
+    $('qrBackground').value = '#ffffff';
+    $('qrLevel').value = 'M';
+    $('qrLogoInput').value = '';
+    state.logoDataUrl = '';
+    state.logoImage = null;
+    resetLogoSettings();
+    $('qrLogoPreview').removeAttribute('src');
+    $('qrLogoPreview').classList.add('d-none');
+    $('qrLogoPreviewPlaceholder').classList.remove('d-none');
+    $('qrLogoPreviewRow').classList.add('d-none');
+    setType('url');
+    setOptionsEnabled(true);
+    generateIfReady();
+  }
+
+  function resetScanMode() {
+    stopCamera();
+    $('scanImageInput').value = '';
+    $('scanResult').value = '';
+    $('scanResultContainer').hidden = true;
+    $('openScanLinkButton').hidden = true;
+    $('scanStatus').textContent = 'Choose a scanning method to get started.';
+  }
+
+  function setMode(mode) {
+    if (mode === state.mode) return;
+    state.generationId++;
+    if (state.mode === 'generate') clearGeneratedPreview();
+    stopCamera();
+    state.mode = mode;
+    app.querySelectorAll('[data-mode]').forEach(button => {
+      const active = button.dataset.mode === mode;
+      button.classList.toggle('btn-primary', active);
+      button.classList.toggle('btn-outline-primary', !active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    $('generatePanel').hidden = mode !== 'generate';
+    $('scanPanel').hidden = mode !== 'scan';
+    $('generatePreviewSection').hidden = mode !== 'generate';
+    if (mode === 'generate') resetGenerateMode();
+    else {
+      clearGeneratedPreview();
+      setOptionsEnabled(false);
+      resetScanMode();
+    }
+  }
+
+  function showScanResult(value) {
+    if (!value) return;
+    stopCamera();
+    $('scanResult').value = value;
+    $('scanResultContainer').hidden = false;
+    $('scanStatus').textContent = 'QR code detected successfully.';
+    const link = $('openScanLinkButton');
+    try {
+      const parsed = new URL(value);
+      if (['http:', 'https:'].includes(parsed.protocol)) {
+        link.href = parsed.href;
+        link.hidden = false;
+      } else link.hidden = true;
+    } catch (_) { link.hidden = true; }
+  }
+
+  function scanImage(image) {
+    if (typeof jsQR !== 'function') {
+      $('scanStatus').textContent = 'QR scanning library could not be loaded. Refresh the page and try again.';
+      return;
+    }
+    const scanCanvas = document.createElement('canvas');
+    scanCanvas.width = image.naturalWidth || image.videoWidth || image.width;
+    scanCanvas.height = image.naturalHeight || image.videoHeight || image.height;
+    if (!scanCanvas.width || !scanCanvas.height) return;
+    const context = scanCanvas.getContext('2d', { willReadFrequently: true });
+    context.drawImage(image, 0, 0, scanCanvas.width, scanCanvas.height);
+    const frame = context.getImageData(0, 0, scanCanvas.width, scanCanvas.height);
+    const result = jsQR(frame.data, frame.width, frame.height, { inversionAttempts: 'attemptBoth' });
+    if (result) showScanResult(result.data);
+    else $('scanStatus').textContent = 'No QR code found. Try another image.';
+  }
+
+  async function startCamera() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      $('scanStatus').textContent = 'Camera access requires HTTPS or localhost. You can choose an image instead.';
+      return;
+    }
+    if (typeof jsQR !== 'function') {
+      $('scanStatus').textContent = 'QR scanning library could not be loaded. Refresh the page and try again.';
+      return;
+    }
+    stopCamera();
+    try {
+      cameraStream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' } } });
+      const video = $('scanVideo');
+      video.srcObject = cameraStream;
+      $('cameraContainer').hidden = false;
+      $('startCameraButton').disabled = true;
+      $('scanStatus').textContent = 'Point your camera at a QR code.';
+      await video.play();
+      const scanFrame = () => {
+        if (!cameraStream || state.mode !== 'scan') return;
+        if (video.readyState >= 2 && video.videoWidth) {
+          const c = document.createElement('canvas');
+          c.width = video.videoWidth; c.height = video.videoHeight;
+          const ctx = c.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(video, 0, 0, c.width, c.height);
+          const pixels = ctx.getImageData(0, 0, c.width, c.height);
+          const result = jsQR(pixels.data, pixels.width, pixels.height, { inversionAttempts: 'dontInvert' });
+          if (result) { showScanResult(result.data); return; }
+        }
+        cameraFrame = requestAnimationFrame(scanFrame);
+      };
+      cameraFrame = requestAnimationFrame(scanFrame);
+    } catch (error) {
+      stopCamera();
+      $('scanStatus').textContent = error && error.name === 'NotAllowedError'
+        ? 'Camera permission denied. Allow camera access or choose an image.'
+        : 'Could not start the camera. Check camera availability or choose an image.';
+    }
+  }
+
+  async function pasteScanImage() {
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.read) {
+        $('scanStatus').textContent = 'Use Ctrl + V to paste an image copied to the clipboard.';
+        return;
+      }
+      const items = await navigator.clipboard.read();
+      for (const item of items) {
+        const type = item.types.find(value => value.startsWith('image/'));
+        if (!type) continue;
+        const blob = await item.getType(type);
+        const image = new Image();
+        image.onload = () => { scanImage(image); URL.revokeObjectURL(image.src); };
+        image.onerror = () => { $('scanStatus').textContent = 'Could not read clipboard image.'; };
+        image.src = URL.createObjectURL(blob);
+        return;
+      }
+      $('scanStatus').textContent = 'No image found in clipboard.';
+    } catch (_) {
+      $('scanStatus').textContent = 'Clipboard access was blocked. Use Ctrl + V to paste an image.';
+    }
+  }
+
   function setType(type) {
     state.type = type;
     app.querySelectorAll('[data-type]').forEach((button) => {
@@ -287,6 +455,42 @@
     clearGeneratedPreview();
     setOptionsEnabled(false);
   }
+
+  $('modeSelector').addEventListener('click', event => {
+    const button = event.target.closest('[data-mode]');
+    if (button) setMode(button.dataset.mode);
+  });
+  $('startCameraButton').addEventListener('click', startCamera);
+  $('stopCameraButton').addEventListener('click', stopCamera);
+  $('chooseScanImageButton').addEventListener('click', () => $('scanImageInput').click());
+  $('scanImageInput').addEventListener('change', event => {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    const image = new Image();
+    image.onload = () => { scanImage(image); URL.revokeObjectURL(image.src); };
+    image.onerror = () => { $('scanStatus').textContent = 'Could not load selected image.'; };
+    image.src = URL.createObjectURL(file);
+  });
+  $('pasteScanImageButton').addEventListener('click', pasteScanImage);
+  $('copyScanResultButton').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('scanResult').value);
+      $('scanStatus').textContent = 'Scanned content copied.';
+    } catch (_) { $('scanStatus').textContent = 'Could not copy scanned content.'; }
+  });
+  app.addEventListener('paste', event => {
+    if (state.mode !== 'scan') return;
+    const items = Array.from((event.clipboardData && event.clipboardData.items) || []);
+    const item = items.find(value => value.type.startsWith('image/'));
+    if (!item) return;
+    event.preventDefault();
+    const file = item.getAsFile();
+    if (!file) return;
+    const image = new Image();
+    image.onload = () => { scanImage(image); URL.revokeObjectURL(image.src); };
+    image.onerror = () => { $('scanStatus').textContent = 'Could not read pasted image.'; };
+    image.src = URL.createObjectURL(file);
+  });
 
   $('typeSelector').addEventListener('click', (event) => {
     const button = event.target.closest('[data-type]');
