@@ -22,7 +22,7 @@
     <div id="qrGeneratorApp" class="flex-grow-1 d-flex flex-column">
       <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
         <div>
-          <div class="section-label mb-2">Create · Customize · Download</div>
+          <div class="small text-secondary fw-semibold text-uppercase mb-2">Create · Customize · Download</div>
           <h1 class="h3 fw-bold mb-1">QR code generator</h1>
           <p class="text-secondary mb-0">Create a QR code for almost anything in seconds.</p>
         </div>
@@ -32,14 +32,14 @@
       <div class="row g-4">
         <section class="col-12 col-lg-7" aria-label="QR code settings">
           <div class="border rounded-4 bg-body p-3 p-md-4">
-            <div class="section-label mb-3">1. Choose content type</div>
+            <div class="small text-secondary fw-semibold text-uppercase mb-3">1. Choose content type</div>
             <div class="row row-cols-3 g-2 mb-4" id="typeSelector">
               <div class="col"><button class="btn btn-outline-primary active w-100 h-100" type="button" data-type="url" aria-pressed="true"><span class="d-block fs-5 mb-1"><i class="bi bi-globe2" aria-hidden="true"></i></span>Website URL</button></div>
-              <div class="col"><button class="btn btn-outline-primary w-100 h-100" type="button" data-type="text" aria-pressed="false"><span class="type-icon"><i class="bi bi-fonts" aria-hidden="true"></i></span>Plain text</button></div>
-              <div class="col"><button class="type-button w-100 h-100" type="button" data-type="wifi" aria-pressed="false"><span class="type-icon"><i class="bi bi-wifi" aria-hidden="true"></i></span>Wi-Fi</button></div>
+              <div class="col"><button class="btn btn-outline-primary w-100 h-100" type="button" data-type="text" aria-pressed="false"><span class=""><i class="bi bi-fonts" aria-hidden="true"></i></span>Plain text</button></div>
+              <div class="col"><button class=" w-100 h-100" type="button" data-type="wifi" aria-pressed="false"><span class=""><i class="bi bi-wifi" aria-hidden="true"></i></span>Wi-Fi</button></div>
             </div>
 
-            <div class="section-label mb-3">2. Enter your content</div>
+            <div class="small text-secondary fw-semibold text-uppercase mb-3">2. Enter your content</div>
             <div class="form-section" data-form="url">
               <label for="urlInput" class="form-label fw-semibold">Website address</label>
               <input id="urlInput" class="form-control" type="url" placeholder="https://example.com" value="https://example.com" autocomplete="url">
@@ -48,7 +48,7 @@
             <div class="form-section" data-form="text" hidden>
               <label for="textInput" class="form-label fw-semibold">Your text</label>
               <textarea id="textInput" class="form-control" rows="4" maxlength="2500" placeholder="Type or paste your text here..."></textarea>
-              <div class="d-flex justify-content-between small-help mt-2"><span>Text is stored directly in the QR code.</span><span id="textCount">0 / 2500</span></div>
+              <div class="d-flex justify-content-between small text-secondary mt-2"><span>Text is stored directly in the QR code.</span><span id="textCount">0 / 2500</span></div>
             </div>
             <div class="form-section" data-form="wifi" hidden>
               <div class="mb-3"><label for="wifiName" class="form-label fw-semibold">Network name (SSID)</label><input id="wifiName" class="form-control" placeholder="Your Wi-Fi name" autocomplete="off"></div>
@@ -57,16 +57,16 @@
               <div class="form-check mt-3"><input class="form-check-input" type="checkbox" id="wifiHidden"><label class="form-check-label" for="wifiHidden">Hidden network</label></div>
             </div>
             <hr class="my-4">
-            <div class="section-label mb-3">3. Customize your QR code</div>
+            <div class="small text-secondary fw-semibold text-uppercase mb-3">3. Customize your QR code</div>
             <div class="d-flex flex-column gap-3">
               <div class="w-100"><label for="qrSize" class="form-label fw-semibold">Image size</label><select id="qrSize" class="form-select"><option value="256">256 × 256 px</option><option value="384" selected>384 × 384 px</option><option value="512">512 × 512 px</option><option value="768">768 × 768 px</option><option value="1024">1024 × 1024 px</option></select></div>
               <div class="w-100"><label for="qrMargin" class="form-label fw-semibold">Quiet zone</label><select id="qrMargin" class="form-select"><option value="1">Small</option><option value="2" selected>Normal</option><option value="4">Large</option><option value="6">Extra large</option></select></div>
               <div class="w-100"><label for="qrForeground" class="form-label fw-semibold d-block">Foreground</label><input id="qrForeground" class="form-control form-control-color" type="color" value="#171923" title="QR foreground color"></div>
-              <div class="w-100"><label for="qrBackground" class="form-label fw-semibold d-block">Background</label><input id="qrBackground" class="form-control form-control-color color-control" type="color" value="#ffffff" title="QR background color"></div>
+              <div class="w-100"><label for="qrBackground" class="form-label fw-semibold d-block">Background</label><input id="qrBackground" class="form-control form-control-color" type="color" value="#ffffff" title="QR background color"></div>
               <div class="w-100"><label for="qrLevel" class="form-label fw-semibold">Error correction</label><select id="qrLevel" class="form-select"><option value="L">Low (7%)</option><option value="M" selected>Medium (15%)</option><option value="Q">Quartile (25%)</option><option value="H">High (30%)</option></select><div class="small text-secondary mt-1">Higher correction can help the code remain readable if it is partly damaged. High correction is applied automatically when a center logo is added.</div></div>
             </div>
             <div class="mt-4">
-              <div class="section-label mb-3">4. Add a center logo (optional)</div>
+              <div class="small text-secondary fw-semibold text-uppercase mb-3">4. Add a center logo (optional)</div>
               <div class="d-flex flex-column gap-3">
                 <div>
                   <label for="qrLogoInput" class="form-label fw-semibold">Choose logo image</label>
@@ -81,7 +81,7 @@
                   <label for="qrLogoRadius" class="form-label fw-semibold d-flex justify-content-between mt-3"><span>Border radius</span><output id="qrLogoRadiusValue">18%</output></label>
                   <input id="qrLogoRadius" class="form-range" type="range" min="0" max="50" step="1" value="18">
                 </div>
-                <div class="col-12 d-flex align-items-center gap-3" id="qrLogoPreviewRow" hidden>
+                <div class="d-flex align-items-center gap-3" id="qrLogoPreviewRow" hidden>
                   <img id="qrLogoPreview" alt="Selected logo preview" class="border rounded-3 p-1" width="64" height="64">
                   <div class="flex-grow-1 small text-secondary">Logo will be placed in the center of the QR code.</div>
                   <button type="button" class="btn btn-outline-secondary btn-sm" id="removeLogoButton">Remove logo</button>
@@ -99,7 +99,7 @@
         <section class="col-12 col-lg-5" aria-label="QR code preview">
           <div class="border rounded-4 bg-body p-3 p-md-4 h-100 d-flex flex-column">
             <div class="d-flex justify-content-between align-items-center mb-3">
-              <div><div class="section-label mb-1">Live preview</div><h2 class="h5 fw-bold mb-0">Your QR code</h2></div>
+              <div><div class="small text-secondary fw-semibold text-uppercase mb-1">Live preview</div><h2 class="h5 fw-bold mb-0">Your QR code</h2></div>
               <span class="badge text-bg-success-subtle border border-success-subtle text-success-emphasis" id="statusBadge">Ready</span>
             </div>
             <div class="d-flex align-items-center justify-content-center overflow-auto bg-body-tertiary rounded p-3" id="qrStage" aria-live="polite">
