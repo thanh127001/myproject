@@ -34,14 +34,11 @@
         <section class="col-12 col-lg-7" aria-label="QR code settings">
           <div class="app-panel p-3 p-md-4">
             <div class="section-label mb-3">1. Choose content type</div>
-            <div class="row row-cols-3 row-cols-sm-4 g-2 mb-4" id="typeSelector">
+            <div class="row row-cols-3 g-2 mb-4" id="typeSelector">
               <div class="col"><button class="type-button active w-100 h-100" type="button" data-type="url" aria-pressed="true"><span class="type-icon">↗</span>Website URL</button></div>
               <div class="col"><button class="type-button w-100 h-100" type="button" data-type="text" aria-pressed="false"><span class="type-icon">T</span>Plain text</button></div>
               <div class="col"><button class="type-button w-100 h-100" type="button" data-type="wifi" aria-pressed="false"><span class="type-icon">⌁</span>Wi-Fi</button></div>
-              <div class="col"><button class="type-button w-100 h-100" type="button" data-type="vcard" aria-pressed="false"><span class="type-icon">▣</span>Contact</button></div>
-              <div class="col"><button class="type-button w-100 h-100" type="button" data-type="email" aria-pressed="false"><span class="type-icon">✉</span>Email</button></div>
-              <div class="col"><button class="type-button w-100 h-100" type="button" data-type="phone" aria-pressed="false"><span class="type-icon">☎</span>Phone</button></div>
-              <div class="col"><button class="type-button w-100 h-100" type="button" data-type="sms" aria-pressed="false"><span class="type-icon">▤</span>SMS</button></div>
+            </div>
             </div>
 
             <div class="section-label mb-3">2. Enter your content</div>
@@ -61,29 +58,6 @@
               <div><label for="wifiSecurity" class="form-label fw-semibold">Security</label><select id="wifiSecurity" class="form-select"><option value="WPA">WPA / WPA2 / WPA3</option><option value="WEP">WEP</option><option value="nopass">No password</option></select></div>
               <div class="form-check mt-3"><input class="form-check-input" type="checkbox" id="wifiHidden"><label class="form-check-label" for="wifiHidden">Hidden network</label></div>
             </div>
-            <div class="form-section" data-form="vcard" hidden>
-              <div class="row g-3">
-                <div class="col-sm-6"><label for="contactFirst" class="form-label fw-semibold">First name</label><input id="contactFirst" class="form-control" autocomplete="given-name"></div>
-                <div class="col-sm-6"><label for="contactLast" class="form-label fw-semibold">Last name</label><input id="contactLast" class="form-control" autocomplete="family-name"></div>
-                <div class="col-sm-6"><label for="contactPhone" class="form-label fw-semibold">Phone</label><input id="contactPhone" class="form-control" type="tel" autocomplete="tel"></div>
-                <div class="col-sm-6"><label for="contactEmail" class="form-label fw-semibold">Email</label><input id="contactEmail" class="form-control" type="email" autocomplete="email"></div>
-                <div class="col-12"><label for="contactOrg" class="form-label fw-semibold">Organization</label><input id="contactOrg" class="form-control" autocomplete="organization"></div>
-                <div class="col-12"><label for="contactUrl" class="form-label fw-semibold">Website</label><input id="contactUrl" class="form-control" type="url" placeholder="https://"></div>
-              </div>
-            </div>
-            <div class="form-section" data-form="email" hidden>
-              <div class="mb-3"><label for="emailTo" class="form-label fw-semibold">Recipient email</label><input id="emailTo" class="form-control" type="email" placeholder="name@example.com"></div>
-              <div class="mb-3"><label for="emailSubject" class="form-label fw-semibold">Subject</label><input id="emailSubject" class="form-control" placeholder="Email subject"></div>
-              <div><label for="emailBody" class="form-label fw-semibold">Message</label><textarea id="emailBody" class="form-control" rows="3" placeholder="Your message..."></textarea></div>
-            </div>
-            <div class="form-section" data-form="phone" hidden>
-              <label for="phoneInput" class="form-label fw-semibold">Phone number</label><input id="phoneInput" class="form-control" type="tel" placeholder="+1 555 123 4567">
-            </div>
-            <div class="form-section" data-form="sms" hidden>
-              <div class="mb-3"><label for="smsPhone" class="form-label fw-semibold">Phone number</label><input id="smsPhone" class="form-control" type="tel" placeholder="+1 555 123 4567"></div>
-              <div><label for="smsMessage" class="form-label fw-semibold">Message</label><textarea id="smsMessage" class="form-control" rows="3" placeholder="Your message..."></textarea></div>
-            </div>
-
             <hr class="my-4">
             <div class="section-label mb-3">3. Customize your QR code</div>
             <div class="row g-3">
@@ -92,6 +66,30 @@
               <div class="col-6"><label for="qrForeground" class="form-label fw-semibold d-block">Foreground</label><input id="qrForeground" class="form-control form-control-color color-control" type="color" value="#171923" title="QR foreground color"></div>
               <div class="col-6"><label for="qrBackground" class="form-label fw-semibold d-block">Background</label><input id="qrBackground" class="form-control form-control-color color-control" type="color" value="#ffffff" title="QR background color"></div>
               <div class="col-12"><label for="qrLevel" class="form-label fw-semibold">Error correction</label><select id="qrLevel" class="form-select"><option value="L">Low (7%)</option><option value="M" selected>Medium (15%)</option><option value="Q">Quartile (25%)</option><option value="H">High (30%)</option></select><div class="small-help mt-1">Higher correction can help the code remain readable if it is partly damaged, but increases its density.</div></div>
+            </div>
+            <div class="mt-4">
+              <div class="section-label mb-3">4. Add a center logo (optional)</div>
+              <div class="row g-3 align-items-center">
+                <div class="col-12 col-sm-8">
+                  <label for="qrLogoInput" class="form-label fw-semibold">Choose logo image</label>
+                  <input id="qrLogoInput" class="form-control" type="file" accept="image/png,image/jpeg,image/webp">
+                  <div class="small-help mt-2">PNG with a transparent background works best. Maximum file size: 2 MB.</div>
+                </div>
+                <div class="col-12 col-sm-4">
+                  <label for="qrLogoSize" class="form-label fw-semibold">Logo size</label>
+                  <select id="qrLogoSize" class="form-select">
+                    <option value="15">Small (15%)</option>
+                    <option value="18">Medium (18%)</option>
+                    <option value="20" selected>Large (20%)</option>
+                    <option value="22">Extra large (22%)</option>
+                  </select>
+                </div>
+                <div class="col-12 d-flex align-items-center gap-3" id="qrLogoPreviewRow" hidden>
+                  <img id="qrLogoPreview" alt="Selected logo preview" class="border rounded-3 p-1" style="width:64px;height:64px;object-fit:contain;background:#fff">
+                  <div class="flex-grow-1 small text-secondary">Logo will be placed in the center of the QR code.</div>
+                  <button type="button" class="btn btn-outline-secondary btn-sm" id="removeLogoButton">Remove logo</button>
+                </div>
+              </div>
             </div>
             <div class="d-flex flex-wrap align-items-center gap-2 mt-4">
               <button type="button" class="btn btn-primary px-4" id="generateButton">Generate QR code</button>
