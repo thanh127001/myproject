@@ -17,3 +17,6 @@
     .qr-app .preview-meta { overflow-wrap: anywhere; }
     .qr-app .form-section[hidden] { display: none !important; }
     @media (max-width: 575.98px) { .qr-app .qr-stage { min-height: 280px; } }
+
+    .qr-app #qrLogoPreviewRow[hidden] { display: none !important; }
+    .qr-app #qrLogoPreview { flex: 0 0 auto; }
