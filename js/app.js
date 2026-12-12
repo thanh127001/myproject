@@ -295,16 +295,26 @@
     const scanCanvas = document.createElement('canvas');
     scanCanvas.width = image.naturalWidth || image.videoWidth || image.width;
     scanCanvas.height = image.naturalHeight || image.videoHeight || image.height;
-    if (!scanCanvas.width || !scanCanvas.height) return;
+    if (!scanCanvas.width || !scanCanvas.height) {
+      $('scanStatus').textContent = 'The selected image is invalid or could not be read.';
+      return;
+    }
+
     const context = scanCanvas.getContext('2d', { willReadFrequently: true });
     context.drawImage(image, 0, 0, scanCanvas.width, scanCanvas.height);
+    const frame = context.getImageData(0, 0, scanCanvas.width, scanCanvas.height);
+    const result = jsQR(frame.data, frame.width, frame.height, { inversionAttempts: 'attemptBoth' });
+
+    if (!result) {
+      $('scanStatus').textContent = 'Invalid QR image. No readable QR code was found. Please choose another image.';
+      return;
+    }
+
+    stopCamera();
     $('scanImagePreview').src = scanCanvas.toDataURL('image/png');
     $('scanImagePreview').hidden = false;
     $('scanImagePlaceholder').classList.add('d-none');
-    const frame = context.getImageData(0, 0, scanCanvas.width, scanCanvas.height);
-    const result = jsQR(frame.data, frame.width, frame.height, { inversionAttempts: 'attemptBoth' });
-    if (result) showScanResult(result.data);
-    else $('scanStatus').textContent = 'No QR code found. Try another image.';
+    showScanResult(result.data);
   }
 
   async function startCamera() {
