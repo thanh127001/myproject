@@ -145,7 +145,9 @@
         state.type = type;
         app.querySelectorAll('[data-type]').forEach((button) => {
           const active = button.dataset.type === type;
-          button.classList.toggle('active', active);
+          button.classList.toggle('btn-primary', active);
+          button.classList.toggle('btn-outline-primary', !active);
+          button.classList.remove('active');
           button.setAttribute('aria-pressed', String(active));
         });
         app.querySelectorAll('[data-form]').forEach((form) => { form.hidden = form.dataset.form !== type; });
@@ -244,7 +246,7 @@
         $('wifiSecurity').value = 'WPA';
         $('qrLogoInput').value = ''; resetLogoSettings();
         state.logoDataUrl = ''; state.logoImage = null;
-        $('qrLogoPreview').removeAttribute('src'); $('qrLogoPreviewRow').hidden = true;
+        $('qrLogoPreview').removeAttribute('src'); $('qrLogoPreview').hidden = true; $('qrLogoPreviewPlaceholder').hidden = false;
         setType('url');
         state.content = ''; state.generated = false;
         canvas.hidden = true; $('emptyPreview').hidden = false;
@@ -284,13 +286,13 @@
           const image = await loadLogo(dataUrl);
           resetLogoSettings();
           state.logoDataUrl = dataUrl; state.logoImage = image;
-          $('qrLogoPreview').src = dataUrl; $('qrLogoPreviewRow').hidden = false;
+          $('qrLogoPreview').src = dataUrl; $('qrLogoPreview').hidden = false; $('qrLogoPreviewPlaceholder').hidden = true; $('qrLogoPreviewRow').hidden = false;
           setError('');
           if (state.generated) await generate();
         } catch (error) { setError(error.message); }
       });
       $('removeLogoButton').addEventListener('click', async () => {
-        $('qrLogoInput').value = ''; $('qrLogoPreview').removeAttribute('src');
+        $('qrLogoInput').value = ''; $('qrLogoPreview').removeAttribute('src'); $('qrLogoPreview').hidden = true; $('qrLogoPreviewPlaceholder').hidden = false;
         $('qrLogoPreviewRow').hidden = true; state.logoDataUrl = ''; state.logoImage = null;
         if (state.generated) await generate();
       });
