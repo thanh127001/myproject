@@ -194,7 +194,7 @@
     $('cameraContainer').hidden = true;
     $('cameraControls').hidden = true;
     $('startCameraButton').disabled = false;
-    if (!$('scanImagePreview').getAttribute('src')) $('scanImagePlaceholder').hidden = false;
+    if (!$('scanImagePreview').getAttribute('src')) $('scanImagePlaceholder').classList.remove('d-none');
   }
 
   function resetGenerateMode() {
@@ -229,7 +229,7 @@
     $('scanImageInput').value = '';
     $('scanImagePreview').removeAttribute('src');
     $('scanImagePreview').hidden = true;
-    $('scanImagePlaceholder').hidden = false;
+    $('scanImagePlaceholder').classList.remove('d-none');
     $('scanResult').value = '';
     $('scanResultContainer').hidden = true;
     $('openScanLinkButton').hidden = true;
@@ -257,6 +257,18 @@
       setOptionsEnabled(false);
       resetScanMode();
     }
+  }
+
+  function clearScanQr() {
+    stopCamera();
+    $('scanImageInput').value = '';
+    $('scanImagePreview').removeAttribute('src');
+    $('scanImagePreview').hidden = true;
+    $('scanImagePlaceholder').classList.remove('d-none');
+    $('scanResult').value = '';
+    $('scanResultContainer').hidden = true;
+    $('openScanLinkButton').hidden = true;
+    $('scanStatus').textContent = 'QR image cleared. Choose a scanning method to get started.';
   }
 
   function showScanResult(value) {
@@ -288,7 +300,7 @@
     context.drawImage(image, 0, 0, scanCanvas.width, scanCanvas.height);
     $('scanImagePreview').src = scanCanvas.toDataURL('image/png');
     $('scanImagePreview').hidden = false;
-    $('scanImagePlaceholder').hidden = true;
+    $('scanImagePlaceholder').classList.add('d-none');
     const frame = context.getImageData(0, 0, scanCanvas.width, scanCanvas.height);
     const result = jsQR(frame.data, frame.width, frame.height, { inversionAttempts: 'attemptBoth' });
     if (result) showScanResult(result.data);
@@ -312,7 +324,7 @@
       $('cameraContainer').hidden = false;
       $('cameraControls').hidden = false;
       $('scanImagePreview').hidden = true;
-      $('scanImagePlaceholder').hidden = true;
+      $('scanImagePlaceholder').classList.add('d-none');
       $('startCameraButton').disabled = true;
       $('scanStatus').textContent = 'Point your camera at a QR code.';
       await video.play();
@@ -480,6 +492,7 @@
     const button = event.target.closest('[data-mode]');
     if (button) setMode(button.dataset.mode);
   });
+  $('clearScanQrButton').addEventListener('click', clearScanQr);
   $('startCameraButton').addEventListener('click', startCamera);
   $('stopCameraButton').addEventListener('click', stopCamera);
   $('chooseScanImageButton').addEventListener('click', () => $('scanImageInput').click());
