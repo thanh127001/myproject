@@ -1,0 +1,19 @@
+:root { color-scheme: light; }
+    body { min-height: 100vh; }
+    .qr-app { --qr-accent: #6558e8; --qr-border: var(--bs-border-color); min-height: 0; }
+    .qr-app .app-panel { border: 1px solid var(--qr-border); border-radius: 1rem; background: var(--bs-body-bg); }
+    .qr-app .section-label { font-size: .76rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--bs-secondary-color); }
+    .qr-app .form-control:focus, .qr-app .form-select:focus { border-color: #a49cf4; box-shadow: 0 0 0 .2rem rgba(101,88,232,.13); }
+    .qr-app .btn-primary { --bs-btn-bg: var(--qr-accent); --bs-btn-border-color: var(--qr-accent); --bs-btn-hover-bg: #5145cf; --bs-btn-hover-border-color: #5145cf; --bs-btn-active-bg: #473bbd; }
+    .qr-app .type-button { border: 1px solid var(--qr-border); background: var(--bs-body-bg); color: var(--bs-body-color); border-radius: .7rem; padding: .55rem .7rem; text-align: left; font-size: .875rem; }
+    .qr-app .type-button.active { border-color: var(--qr-accent); background: rgba(101,88,232,.08); color: var(--qr-accent); box-shadow: inset 0 0 0 1px var(--qr-accent); }
+    .qr-app .type-button .type-icon { display: block; font-size: 1.1rem; margin-bottom: .2rem; }
+    .qr-app .qr-stage { min-height: 330px; display: grid; place-items: center; background-color: #f5f6fa; background-image: radial-gradient(#d9dce7 .8px, transparent .8px); background-size: 16px 16px; border-radius: .85rem; padding: 1.25rem; }
+    .qr-app .qr-output { display: block; max-width: 100%; height: auto; background: white; padding: 12px; border-radius: .5rem; box-shadow: 0 8px 30px rgba(20,25,50,.10); }
+    .qr-app .empty-preview { max-width: 240px; color: #697386; text-align: center; }
+    .qr-app .empty-preview .empty-icon { font-size: 3.5rem; line-height: 1; color: #a5aabd; }
+    .qr-app .color-control { width: 2.8rem; height: 2.5rem; padding: .2rem; }
+    .qr-app .small-help { font-size: .8rem; color: var(--bs-secondary-color); }
+    .qr-app .preview-meta { overflow-wrap: anywhere; }
+    .qr-app .form-section[hidden] { display: none !important; }
+    @media (max-width: 575.98px) { .qr-app .qr-stage { min-height: 280px; } }
