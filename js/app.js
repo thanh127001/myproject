@@ -232,6 +232,7 @@
     $('scanImagePlaceholder').classList.remove('d-none');
     $('scanResult').value = '';
     $('scanResultContainer').hidden = true;
+    $('scanResultPlaceholder').hidden = false;
     $('openScanLinkButton').hidden = true;
     $('clearScanQrButton').hidden = true;
     $('scanStatus').className = 'small text-secondary mb-2';
@@ -280,6 +281,7 @@
     stopCamera();
     $('scanResult').value = value;
     $('scanResultContainer').hidden = false;
+    $('scanResultPlaceholder').hidden = true;
     $('clearScanQrButton').hidden = false;
     $('scanStatus').className = 'small text-success fw-semibold mb-2';
     $('scanStatus').textContent = 'QR code detected successfully.';
@@ -319,6 +321,7 @@
       $('scanImagePlaceholder').classList.remove('d-none');
       $('scanResult').value = '';
       $('scanResultContainer').hidden = true;
+      $('scanResultPlaceholder').hidden = false;
       $('openScanLinkButton').hidden = true;
       $('clearScanQrButton').hidden = true;
       $('scanStatus').className = 'small text-danger fw-semibold mb-2';
