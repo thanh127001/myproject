@@ -16,7 +16,7 @@
   const canvas = $('qrCanvas');
   const buttons = {
     png: $('downloadPngButton'),
-    svg: $('downloadSvgButton'),
+    pdf: $('downloadPdfButton'),
     copy: $('copyImageButton'),
     print: $('printButton'),
     content: $('copyContentButton')
@@ -212,63 +212,19 @@
     canvas.toBlob((blob) => { if (blob) download(blob, 'qr-code.png'); }, 'image/png');
   }
 
-  async function downloadSvg() {
-    if (!state.generated) return;
+  function downloadPdf() {
+    if (!state.generated || !window.jspdf || !window.jspdf.jsPDF) return;
     try {
-      let svg = await QRCode.toString(state.content, {
-        type: 'svg',
-        width: Number($('qrSize').value),
-        margin: Number($('qrMargin').value),
-        errorCorrectionLevel: state.logoImage ? 'H' : $('qrLevel').value,
-        color: { dark: $('qrForeground').value, light: $('qrBackground').value }
+      const size = Number($('qrSize').value);
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({
+        orientation: 'portrait',
+        unit: 'pt',
+        format: [size, size],
+        compress: true
       });
-      if (state.logoImage) {
-        const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
-        const root = doc.documentElement;
-        const vb = (root.getAttribute('viewBox') || '0 0 100 100').split(/[ ,]+/).map(Number);
-        const settings = getLogoSettings();
-        const area = Math.min(vb[2], vb[3]) * settings.area;
-        const boxX = vb[0] + (vb[2] - area) / 2;
-        const boxY = vb[1] + (vb[3] - area) / 2;
-        const radius = area * settings.radius;
-        const imageWidth = area * settings.imageScale;
-        const imageHeight = imageWidth * state.logoImage.naturalHeight / state.logoImage.naturalWidth;
-        const imageX = vb[0] + (vb[2] - imageWidth) / 2;
-        const imageY = vb[1] + (vb[3] - imageHeight) / 2;
-        const ns = 'http://www.w3.org/2000/svg';
-        const clipId = 'qr-center-logo-clip';
-        const defs = doc.createElementNS(ns, 'defs');
-        const clip = doc.createElementNS(ns, 'clipPath');
-        clip.setAttribute('id', clipId);
-        const clipRect = doc.createElementNS(ns, 'rect');
-        clipRect.setAttribute('x', boxX);
-        clipRect.setAttribute('y', boxY);
-        clipRect.setAttribute('width', area);
-        clipRect.setAttribute('height', area);
-        clipRect.setAttribute('rx', radius);
-        clip.appendChild(clipRect);
-        defs.appendChild(clip);
-        root.appendChild(defs);
-        const back = doc.createElementNS(ns, 'rect');
-        back.setAttribute('x', boxX);
-        back.setAttribute('y', boxY);
-        back.setAttribute('width', area);
-        back.setAttribute('height', area);
-        back.setAttribute('rx', radius);
-        back.setAttribute('fill', '#ffffff');
-        const logo = doc.createElementNS(ns, 'image');
-        logo.setAttribute('href', state.logoDataUrl);
-        logo.setAttribute('x', imageX);
-        logo.setAttribute('y', imageY);
-        logo.setAttribute('width', imageWidth);
-        logo.setAttribute('height', imageHeight);
-        logo.setAttribute('preserveAspectRatio', 'none');
-        logo.setAttribute('clip-path', 'url(#' + clipId + ')');
-        root.appendChild(back);
-        root.appendChild(logo);
-        svg = new XMLSerializer().serializeToString(root);
-      }
-      download(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }), 'qr-code.svg');
+      pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, size, size);
+      pdf.save('qr-code.pdf');
     } catch (_) {
       // Ignore export errors without interrupting editing.
     }
@@ -308,7 +264,7 @@
     $('textCount').textContent = '0 / 2500';
 
     // Restore all QR options to their defaults.
-    $('qrSize').value = '384';
+    $('qrSize').value = '512';
     $('qrMargin').value = '2';
     $('qrForeground').value = '#171923';
     $('qrBackground').value = '#ffffff';
@@ -400,12 +356,12 @@
 
   $('clearButton').addEventListener('click', clearContent);
   buttons.png.addEventListener('click', downloadPng);
-  buttons.svg.addEventListener('click', downloadSvg);
+  buttons.pdf.addEventListener('click', downloadPdf);
   buttons.copy.addEventListener('click', copyImage);
   buttons.print.addEventListener('click', printCode);
   buttons.content.addEventListener('click', copyContent);
 
-  // Initial state: URL is prefilled, so create its QR code automatically.
+  // Initial state: generate a QR code automatically when the content is valid.
   const yearElement = document.getElementById('year');
   if (yearElement) yearElement.textContent = new Date().getFullYear();
   setOptionsEnabled(false);
