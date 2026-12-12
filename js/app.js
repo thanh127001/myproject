@@ -129,8 +129,6 @@
           state.generated = true;
           canvas.hidden = false;
           $('emptyPreview').hidden = true;
-          $('qrCompactImage').src = canvas.toDataURL('image/png');
-          updatePreviewCompactState();
           $('contentPreview').textContent = content;
           setActionsEnabled(true);
           setStatus('Generated', true);
@@ -252,21 +250,9 @@
         setType('url');
         state.content = ''; state.generated = false;
         canvas.hidden = true; $('emptyPreview').hidden = false;
-        $('qrCompactImage').removeAttribute('src'); $('qrCompactImage').classList.add('d-none');
-        $('qrPreviewDetails').classList.remove('d-none');
         $('contentPreview').textContent = 'No content generated yet.';
         setActionsEnabled(false); setStatus('Ready', false); setError('');
       }
-
-      function updatePreviewCompactState() {
-        const compact = $('livePreviewPanel').getBoundingClientRect().top <= 0;
-        $('qrPreviewDetails').classList.toggle('d-none', compact);
-        $('qrCompactImage').classList.toggle('d-none', !compact || !state.generated);
-      }
-
-      window.addEventListener('scroll', updatePreviewCompactState, { passive: true });
-      window.addEventListener('resize', updatePreviewCompactState);
-      updatePreviewCompactState();
 
       $('typeSelector').addEventListener('click', (event) => {
         const button = event.target.closest('[data-type]');
