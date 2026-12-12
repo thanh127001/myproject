@@ -229,7 +229,7 @@
         const dataUrl = canvas.toDataURL('image/png');
         const printWindow = window.open('', '_blank');
         if (!printWindow) { setError('Your browser blocked the print window. Allow pop-ups and try again.'); return; }
-        printWindow.document.write('<!doctype html><html><head><title>Print QR code</title><style>body{text-align:center;padding:30px}img{max-width:90vw;max-height:80vh}h2{font-size:18px}</style></head><body><h2>QR Studio</h2><img src="' + dataUrl + '" alt="QR code"><script>window.onload=function(){window.print();};<\/script></body></html>');
+        printWindow.document.write('<!doctype html><html><head><title>Print QR code</title><style>body{text-align:center;padding:30px}img{width:auto;height:auto;max-width:100%;max-height:80vh}h2{font-size:18px}</style></head><body><h2>QR Studio</h2><img src="' + dataUrl + '" alt="QR code"><script>window.onload=function(){window.print();};<\/script></body></html>');
         printWindow.document.close();
       }
       function reset() {
@@ -304,6 +304,7 @@
       buttons.print.addEventListener('click', printCode);
       buttons.content.addEventListener('click', copyContent);
 
-      document.getElementById('year').textContent = new Date().getFullYear();
+      const yearElement = document.getElementById('year');
+      if (yearElement) yearElement.textContent = new Date().getFullYear();
       setActionsEnabled(false);
     })();
