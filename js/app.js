@@ -292,7 +292,7 @@
         } catch (error) { setError(error.message); }
       });
       $('removeLogoButton').addEventListener('click', async () => {
-        $('qrLogoInput').value = ''; $('qrLogoPreview').removeAttribute('src'); $('qrLogoPreview').hidden = true; $('qrLogoPreviewPlaceholder').hidden = false;
+        $('qrLogoInput').value = ''; $('qrLogoPreview').removeAttribute('src'); $('qrLogoPreview').classList.add('d-none'); $('qrLogoPreviewPlaceholder').classList.remove('d-none');
         $('qrLogoPreviewRow').classList.add('d-none'); state.logoDataUrl = ''; state.logoImage = null;
         if (state.generated) await generate();
       });
