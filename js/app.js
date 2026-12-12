@@ -229,7 +229,7 @@
         const dataUrl = canvas.toDataURL('image/png');
         const printWindow = window.open('', '_blank');
         if (!printWindow) { setError('Your browser blocked the print window. Allow pop-ups and try again.'); return; }
-        printWindow.document.write('<!doctype html><html><head><title>Print QR code</title><style>body{font-family:Arial,sans-serif;text-align:center;padding:30px}img{max-width:90vw;max-height:80vh}h2{font-size:18px}</style></head><body><h2>QR Studio</h2><img src="' + dataUrl + '" alt="QR code"><script>window.onload=function(){window.print();};<\/script></body></html>');
+        printWindow.document.write('<!doctype html><html><head><title>Print QR code</title><style>body{text-align:center;padding:30px}img{max-width:90vw;max-height:80vh}h2{font-size:18px}</style></head><body><h2>QR Studio</h2><img src="' + dataUrl + '" alt="QR code"><script>window.onload=function(){window.print();};<\/script></body></html>');
         printWindow.document.close();
       }
       function reset() {
