@@ -192,7 +192,9 @@
     cameraStream = null;
     $('scanVideo').srcObject = null;
     $('cameraContainer').hidden = true;
+    $('cameraControls').hidden = true;
     $('startCameraButton').disabled = false;
+    if (!$('scanImagePreview').getAttribute('src')) $('scanImagePlaceholder').hidden = false;
   }
 
   function resetGenerateMode() {
@@ -225,6 +227,9 @@
   function resetScanMode() {
     stopCamera();
     $('scanImageInput').value = '';
+    $('scanImagePreview').removeAttribute('src');
+    $('scanImagePreview').hidden = true;
+    $('scanImagePlaceholder').hidden = false;
     $('scanResult').value = '';
     $('scanResultContainer').hidden = true;
     $('openScanLinkButton').hidden = true;
@@ -281,6 +286,9 @@
     if (!scanCanvas.width || !scanCanvas.height) return;
     const context = scanCanvas.getContext('2d', { willReadFrequently: true });
     context.drawImage(image, 0, 0, scanCanvas.width, scanCanvas.height);
+    $('scanImagePreview').src = scanCanvas.toDataURL('image/png');
+    $('scanImagePreview').hidden = false;
+    $('scanImagePlaceholder').hidden = true;
     const frame = context.getImageData(0, 0, scanCanvas.width, scanCanvas.height);
     const result = jsQR(frame.data, frame.width, frame.height, { inversionAttempts: 'attemptBoth' });
     if (result) showScanResult(result.data);
@@ -302,6 +310,9 @@
       const video = $('scanVideo');
       video.srcObject = cameraStream;
       $('cameraContainer').hidden = false;
+      $('cameraControls').hidden = false;
+      $('scanImagePreview').hidden = true;
+      $('scanImagePlaceholder').hidden = true;
       $('startCameraButton').disabled = true;
       $('scanStatus').textContent = 'Point your camera at a QR code.';
       await video.play();
@@ -314,7 +325,16 @@
           ctx.drawImage(video, 0, 0, c.width, c.height);
           const pixels = ctx.getImageData(0, 0, c.width, c.height);
           const result = jsQR(pixels.data, pixels.width, pixels.height, { inversionAttempts: 'dontInvert' });
-          if (result) { showScanResult(result.data); return; }
+          if (result) {
+            const snapshot = document.createElement('canvas');
+            snapshot.width = video.videoWidth;
+            snapshot.height = video.videoHeight;
+            snapshot.getContext('2d').drawImage(video, 0, 0, snapshot.width, snapshot.height);
+            $('scanImagePreview').src = snapshot.toDataURL('image/png');
+            $('scanImagePreview').hidden = false;
+            showScanResult(result.data);
+            return;
+          }
         }
         cameraFrame = requestAnimationFrame(scanFrame);
       };
