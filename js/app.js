@@ -233,6 +233,8 @@
     $('scanResult').value = '';
     $('scanResultContainer').hidden = true;
     $('openScanLinkButton').hidden = true;
+    $('clearScanQrButton').hidden = true;
+    $('scanStatus').className = 'small text-secondary mb-2';
     $('scanStatus').textContent = 'Choose a scanning method to get started.';
   }
 
@@ -268,6 +270,8 @@
     $('scanResult').value = '';
     $('scanResultContainer').hidden = true;
     $('openScanLinkButton').hidden = true;
+    $('clearScanQrButton').hidden = true;
+    $('scanStatus').className = 'small text-secondary mb-2';
     $('scanStatus').textContent = 'QR image cleared. Choose a scanning method to get started.';
   }
 
@@ -276,6 +280,8 @@
     stopCamera();
     $('scanResult').value = value;
     $('scanResultContainer').hidden = false;
+    $('clearScanQrButton').hidden = false;
+    $('scanStatus').className = 'small text-success fw-semibold mb-2';
     $('scanStatus').textContent = 'QR code detected successfully.';
     const link = $('openScanLinkButton');
     try {
@@ -306,7 +312,17 @@
     const result = jsQR(frame.data, frame.width, frame.height, { inversionAttempts: 'attemptBoth' });
 
     if (!result) {
-      $('scanStatus').textContent = 'Invalid QR image. No readable QR code was found. Please choose another image.';
+      stopCamera();
+      $('scanImageInput').value = '';
+      $('scanImagePreview').removeAttribute('src');
+      $('scanImagePreview').hidden = true;
+      $('scanImagePlaceholder').classList.remove('d-none');
+      $('scanResult').value = '';
+      $('scanResultContainer').hidden = true;
+      $('openScanLinkButton').hidden = true;
+      $('clearScanQrButton').hidden = true;
+      $('scanStatus').className = 'small text-danger fw-semibold mb-2';
+      $('scanStatus').textContent = 'Invalid QR image';
       return;
     }
 
