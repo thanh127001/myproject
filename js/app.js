@@ -13,6 +13,7 @@
     logoImage: null,
     generationId: 0
   };
+  const PREVIEW_SIZE = 1024;
   const canvas = $('qrCanvas');
   const buttons = {
     png: $('downloadPngButton'),
@@ -154,12 +155,11 @@
 
     setOptionsEnabled(true);
     try {
-      const size = Number($('qrSize').value);
       const margin = Number($('qrMargin').value);
       const correctionLevel = state.logoImage ? 'H' : $('qrLevel').value;
 
       await QRCode.toCanvas(canvas, content, {
-        width: size,
+        width: PREVIEW_SIZE,
         margin,
         errorCorrectionLevel: correctionLevel,
         color: { dark: $('qrForeground').value, light: $('qrBackground').value }
@@ -209,7 +209,12 @@
 
   function downloadPng() {
     if (!state.generated) return;
-    canvas.toBlob((blob) => { if (blob) download(blob, 'qr-code.png'); }, 'image/png');
+    const size = Number($('qrSize').value);
+    const exportCanvas = document.createElement('canvas');
+    exportCanvas.width = size;
+    exportCanvas.height = size;
+    exportCanvas.getContext('2d').drawImage(canvas, 0, 0, size, size);
+    exportCanvas.toBlob((blob) => { if (blob) download(blob, 'qr-code.png'); }, 'image/png');
   }
 
   function downloadPdf() {
@@ -296,7 +301,7 @@
     $(id).addEventListener('change', generateIfReady);
   });
 
-  optionControls.filter((id) => id !== 'qrLogoInput').forEach((id) => {
+  optionControls.filter((id) => !['qrLogoInput', 'qrSize'].includes(id)).forEach((id) => {
     $(id).addEventListener('input', generateIfReady);
     $(id).addEventListener('change', generateIfReady);
   });
