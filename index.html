@@ -30,13 +30,15 @@
         <button type="button" class="btn btn-outline-secondary btn-sm" id="resetButton"><i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>Reset</button>
       </div>
 
+      <div class="d-flex flex-column gap-3">
       <div class="row mb-3">\n        <section class="col-12 sticky-top" aria-label="QR code preview">
           <div class="border rounded-4 bg-body p-2 p-md-3 d-flex flex-column" id="livePreviewPanel">
             <div class="d-flex justify-content-between align-items-center mb-3">
               <div><div class="small text-secondary fw-semibold text-uppercase mb-1">Live preview</div><h2 class="h5 fw-bold mb-0">Your QR code</h2></div>
               <div class="d-flex align-items-center gap-2"><img id="qrCompactImage" class="d-none border rounded" width="64" height="64" alt="QR code thumbnail"><span class="badge text-bg-success-subtle border border-success-subtle text-success-emphasis" id="statusBadge">Ready</span></div>
             </div>
-            <div id="qrPreviewDetails">\n            <div class="d-flex align-items-center justify-content-center overflow-auto bg-body-tertiary rounded p-3" id="qrStage" aria-live="polite">
+            <div id="qrPreviewDetails">
+            <div class="d-flex align-items-center justify-content-center overflow-auto bg-body-tertiary rounded p-3" id="qrStage" aria-live="polite">
               <div class="text-secondary text-center" id="emptyPreview"><div class="display-1 mb-3"><i class="bi bi-qr-code" aria-hidden="true"></i></div><div class="fw-semibold text-dark">Your QR code will appear here</div><p class="small mb-0 mt-1">Choose a content type, enter your details and generate your code.</p></div>
               <canvas id="qrCanvas" class="border rounded bg-white" width="1" height="1" hidden aria-label="Generated QR code"></canvas>
             </div>
@@ -53,7 +55,8 @@
             </div>
           </div>
         </section>
-      </div>\n      <div class="row">
+      </div>
+      <div class="row">
         <section class="col-12" aria-label="QR code settings">
           <div class="border rounded-4 bg-body p-3 p-md-4">
             <div class="small text-secondary fw-semibold text-uppercase mb-3">1. Choose content type</div>
@@ -120,7 +123,8 @@
           </div>
         </section>
 
-      </div>\n      <div class="text-center text-secondary small mt-4">QR Studio · Your content is processed in this browser.</div>
+      </div>\n      </div>
+      <div class="text-center text-secondary small mt-4">QR Studio · Your content is processed in this browser.</div>
     </div>
   </main>
 
