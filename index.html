@@ -51,10 +51,10 @@
             <hr class="my-4">
             <div class="small text-secondary fw-semibold text-uppercase mb-3">3. Customize your QR code</div>
             <div class="d-flex flex-column gap-3">
-              <div class="w-100"><label for="qrSize" class="form-label fw-semibold">Image size</label><select id="qrSize" class="form-select"><option value="256">256 × 256 px</option><option value="384" selected>384 × 384 px</option><option value="512">512 × 512 px</option><option value="768">768 × 768 px</option><option value="1024">1024 × 1024 px</option></select></div>
-              <div class="w-100"><label for="qrMargin" class="form-label fw-semibold">Quiet zone</label><select id="qrMargin" class="form-select"><option value="1">Small</option><option value="2" selected>Normal</option><option value="4">Large</option><option value="6">Extra large</option></select></div>
-              <div class="w-100"><label for="qrForeground" class="form-label fw-semibold d-block">Foreground</label><input id="qrForeground" class="form-control form-control-color" type="color" value="#171923" title="QR foreground color"></div>
+              <div class="w-100"><label for="qrSize" class="form-label fw-semibold">Image size</label><select id="qrSize" class="form-select"><option value="128">128 × 128 px</option><option value="256">256 × 256 px</option><option value="384">384 × 384 px</option><option value="512" selected>512 × 512 px</option><option value="640">640 × 640 px</option><option value="768">768 × 768 px</option><option value="896">896 × 896 px</option><option value="1024">1024 × 1024 px</option></select></div>
               <div class="w-100"><label for="qrBackground" class="form-label fw-semibold d-block">Background</label><input id="qrBackground" class="form-control form-control-color" type="color" value="#ffffff" title="QR background color"></div>
+              <div class="w-100"><label for="qrForeground" class="form-label fw-semibold d-block">Foreground</label><input id="qrForeground" class="form-control form-control-color" type="color" value="#171923" title="QR foreground color"></div>
+              <div class="w-100"><label for="qrMargin" class="form-label fw-semibold">Quiet zone</label><select id="qrMargin" class="form-select"><option value="1">Small</option><option value="2" selected>Normal</option><option value="4">Large</option><option value="6">Extra large</option></select></div>
               <div class="w-100"><label for="qrLevel" class="form-label fw-semibold">Error correction</label><select id="qrLevel" class="form-select"><option value="L">Low (7%)</option><option value="M" selected>Medium (15%)</option><option value="Q">Quartile (25%)</option><option value="H">High (30%)</option></select><div class="small text-secondary mt-1">Higher correction can help the code remain readable if it is partly damaged. High correction is applied automatically when a center logo is added.</div></div>
             </div>
             <div class="mt-4">
@@ -102,7 +102,7 @@
               <div class="form-control bg-body-tertiary small text-break overflow-auto" id="contentPreview">No content generated yet.</div>
               <div class="row row-cols-2 g-2 mt-2"><div class="col d-grid">
                 <button type="button" class="btn btn-primary" id="downloadPngButton" disabled><i class="bi bi-download me-1" aria-hidden="true"></i>Download PNG</button></div>
-                <div class="col d-grid"><button type="button" class="btn btn-outline-primary" id="downloadSvgButton" disabled><i class="bi bi-download me-1" aria-hidden="true"></i>Download SVG</button></div>
+                <div class="col d-grid"><button type="button" class="btn btn-outline-primary" id="downloadPdfButton" disabled><i class="bi bi-file-pdf me-1" aria-hidden="true"></i>Download PDF</button></div>
                 <div class="col d-grid"><button type="button" class="btn btn-outline-secondary" id="copyImageButton" disabled><i class="bi bi-copy me-1" aria-hidden="true"></i>Copy image</button></div>
                 <div class="col d-grid"><button type="button" class="btn btn-outline-secondary" id="printButton" disabled><i class="bi bi-printer me-1" aria-hidden="true"></i>Print QR</button></div>
               </div>
@@ -120,6 +120,7 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
   <script src="js/app.js" defer></script>
 </body>
 </html>
