@@ -233,6 +233,8 @@
     $('scanResult').value = '';
     $('scanResultContainer').hidden = true;
     $('scanResultPlaceholder').hidden = false;
+    $('scanResultStatus').className = 'small text-secondary mt-3';
+    $('scanResultStatus').textContent = '';
     $('openScanLinkButton').hidden = true;
     $('clearScanQrButton').hidden = true;
     $('scanStatus').className = 'small text-secondary mb-2';
@@ -283,8 +285,8 @@
     $('scanResultContainer').hidden = false;
     $('scanResultPlaceholder').hidden = true;
     $('clearScanQrButton').hidden = false;
-    $('scanStatus').className = 'small text-success fw-semibold mb-2';
-    $('scanStatus').textContent = 'QR code detected successfully.';
+    $('scanResultStatus').className = 'small text-success fw-semibold mt-3';
+    $('scanResultStatus').textContent = 'QR code detected successfully.';
     const link = $('openScanLinkButton');
     try {
       const parsed = new URL(value);
@@ -324,8 +326,8 @@
       $('scanResultPlaceholder').hidden = false;
       $('openScanLinkButton').hidden = true;
       $('clearScanQrButton').hidden = true;
-      $('scanStatus').className = 'small text-danger fw-semibold mb-2';
-      $('scanStatus').textContent = 'Invalid QR image';
+      $('scanResultStatus').className = 'small text-danger fw-semibold mt-3';
+      $('scanResultStatus').textContent = 'Invalid QR image';
       return;
     }
 
