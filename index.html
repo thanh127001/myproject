@@ -24,14 +24,19 @@
       <div class="row g-4">
         <section class="col-12 col-lg-7 order-2 order-lg-1" aria-label="QR code settings">
           <div class="border rounded-4 bg-body p-3 p-md-4">
-            <div class="small text-secondary fw-semibold text-uppercase mb-3">1. Choose content type</div>
+            <div class="small text-secondary fw-semibold text-uppercase mb-3">1. Choose a function</div>
+            <div class="row row-cols-2 g-2 mb-4" id="modeSelector">
+              <div class="col"><button class="btn btn-primary w-100 py-3" type="button" data-mode="generate" aria-pressed="true"><i class="bi bi-qr-code d-block fs-4 mb-1"></i>Generate QR</button></div>
+              <div class="col"><button class="btn btn-outline-primary w-100 py-3" type="button" data-mode="scan" aria-pressed="false"><i class="bi bi-camera d-block fs-4 mb-1"></i>Scan QR</button></div>
+            </div>
+            <div id="generatePanel">
+            <div class="small text-secondary fw-semibold text-uppercase mb-3">2. Choose content type</div>
             <div class="row row-cols-3 g-2 mb-4" id="typeSelector">
               <div class="col"><button class="btn btn-primary w-100 h-100" type="button" data-type="url" aria-pressed="true"><span class="d-block fs-5 mb-1"><i class="bi bi-globe2" aria-hidden="true"></i></span>Website URL</button></div>
               <div class="col"><button class="btn btn-outline-primary w-100 h-100" type="button" data-type="text" aria-pressed="false"><span class="d-block fs-5 mb-1"><i class="bi bi-fonts" aria-hidden="true"></i></span>Plain text</button></div>
               <div class="col"><button class="btn btn-outline-primary w-100 h-100" type="button" data-type="wifi" aria-pressed="false"><span class="d-block fs-5 mb-1"><i class="bi bi-wifi" aria-hidden="true"></i></span>Wi-Fi</button></div>
             </div>
-
-            <div class="small text-secondary fw-semibold text-uppercase mb-3">2. Enter your content</div>
+            <div class="small text-secondary fw-semibold text-uppercase mb-3">3. Enter your content</div>
             <div class="form-section" data-form="url">
               <label for="urlInput" class="form-label fw-semibold">Website address</label>
               <input id="urlInput" class="form-control" type="url" placeholder="https://example.com" value="https://example.com" autocomplete="url">
@@ -84,10 +89,38 @@
               <button type="button" class="btn btn-outline-secondary" id="clearButton">Clear content</button>
             </div>
             <div id="errorMessage" class="alert alert-danger mt-3 mb-0 py-2" role="alert" hidden></div>
+            </div>
+            <div id="scanPanel" hidden>
+              <div class="small text-secondary fw-semibold text-uppercase mb-3">2. Scan a QR code</div>
+              <div class="d-grid gap-2 mb-3">
+                <button type="button" class="btn btn-primary" id="startCameraButton"><i class="bi bi-camera-video me-2"></i>Scan from camera</button>
+                <button type="button" class="btn btn-outline-primary" id="chooseScanImageButton"><i class="bi bi-image me-2"></i>Choose image</button>
+                <input type="file" id="scanImageInput" class="d-none" accept="image/*">
+                <div class="border rounded-3 p-3 text-center">
+                  <i class="bi bi-clipboard fs-3 d-block mb-2 text-secondary"></i>
+                  <div class="fw-semibold">Paste from clipboard</div>
+                  <div class="small text-secondary">Copy a QR image, then press Ctrl + V in this app.</div>
+                  <button type="button" class="btn btn-sm btn-outline-secondary mt-2" id="pasteScanImageButton">Paste image</button>
+                </div>
+              </div>
+              <div id="cameraContainer" class="mb-3" hidden>
+                <video id="scanVideo" class="w-100 rounded bg-dark" playsinline muted></video>
+                <button type="button" class="btn btn-outline-secondary btn-sm mt-2" id="stopCameraButton">Stop camera</button>
+              </div>
+              <div id="scanStatus" class="small text-secondary mb-2" role="status">Choose a scanning method to get started.</div>
+              <div id="scanResultContainer" hidden>
+                <label for="scanResult" class="form-label fw-semibold">Scanned content</label>
+                <textarea id="scanResult" class="form-control" rows="5" readonly></textarea>
+                <div class="d-flex flex-wrap gap-2 mt-2">
+                  <button type="button" class="btn btn-outline-primary btn-sm" id="copyScanResultButton">Copy result</button>
+                  <a class="btn btn-primary btn-sm" id="openScanLinkButton" href="#" target="_blank" rel="noopener noreferrer" hidden>Open link</a>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
-        <section class="col-12 col-lg-5 order-1 order-lg-2" aria-label="QR code preview">
+        <section class="col-12 col-lg-5 order-1 order-lg-2" id="generatePreviewSection" aria-label="QR code preview">
           <div class="border rounded-4 bg-body p-3 p-md-4 h-100 d-flex flex-column">
             <div class="d-flex justify-content-between align-items-center mb-3">
               <div><div class="small text-secondary fw-semibold text-uppercase mb-1">Live preview</div><h2 class="h5 fw-bold mb-0">Your QR code</h2></div>
@@ -111,16 +144,17 @@
           </div>
         </section>
       </div>
-      <div class="text-center text-secondary small mt-4">QR Studio · Your content is processed in this browser.</div>
+      <div class="text-center text-secondary small mt-4">QR Code Studio · Your content is processed in this browser.</div>
     </div>
   </main>
 
   <footer class="flex-shrink-0 border-top bg-body py-3">
-    <div class="container text-center small text-secondary">© <span id="year"></span> QR Studio. All rights reserved.</div>
+    <div class="container text-center small text-secondary">© <span id="year"></span> QR Code Studio. All rights reserved.</div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
   <script src="js/app.js" defer></script>
 </body>
 </html>
