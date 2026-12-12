@@ -246,7 +246,7 @@
         $('wifiSecurity').value = 'WPA';
         $('qrLogoInput').value = ''; resetLogoSettings();
         state.logoDataUrl = ''; state.logoImage = null;
-        $('qrLogoPreview').removeAttribute('src'); $('qrLogoPreview').hidden = true; $('qrLogoPreviewPlaceholder').hidden = false;
+        $('qrLogoPreview').removeAttribute('src'); $('qrLogoPreview').classList.add('d-none'); $('qrLogoPreviewPlaceholder').classList.remove('d-none');
         setType('url');
         state.content = ''; state.generated = false;
         canvas.hidden = true; $('emptyPreview').hidden = false;
@@ -286,14 +286,14 @@
           const image = await loadLogo(dataUrl);
           resetLogoSettings();
           state.logoDataUrl = dataUrl; state.logoImage = image;
-          $('qrLogoPreview').src = dataUrl; $('qrLogoPreview').hidden = false; $('qrLogoPreviewPlaceholder').hidden = true; $('qrLogoPreviewRow').hidden = false;
+          $('qrLogoPreview').src = dataUrl; $('qrLogoPreview').classList.remove('d-none'); $('qrLogoPreviewPlaceholder').classList.add('d-none'); $('qrLogoPreviewRow').classList.remove('d-none');
           setError('');
           if (state.generated) await generate();
         } catch (error) { setError(error.message); }
       });
       $('removeLogoButton').addEventListener('click', async () => {
         $('qrLogoInput').value = ''; $('qrLogoPreview').removeAttribute('src'); $('qrLogoPreview').hidden = true; $('qrLogoPreviewPlaceholder').hidden = false;
-        $('qrLogoPreviewRow').hidden = true; state.logoDataUrl = ''; state.logoImage = null;
+        $('qrLogoPreviewRow').classList.add('d-none'); state.logoDataUrl = ''; state.logoImage = null;
         if (state.generated) await generate();
       });
       ['qrLogoArea', 'qrLogoImageSize', 'qrLogoRadius'].forEach((id) => {
