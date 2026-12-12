@@ -9,7 +9,7 @@
       }
 
       const $ = (id) => app.querySelector('#' + id);
-      const state = { type: 'url', content: '', generated: false };
+      const state = { type: 'url', content: '', generated: false, logoDataUrl: '', logoImage: null };
       const canvas = $('qrCanvas');
       const buttons = {
         png: $('downloadPngButton'), svg: $('downloadSvgButton'),
@@ -56,38 +56,45 @@
             if (security !== 'nopass' && !password) throw new Error('Please enter the Wi-Fi password.');
             return 'WIFI:T:' + security + ';S:' + escapeWifi(ssid) + ';P:' + escapeWifi(password) + ';H:' + ($('wifiHidden').checked ? 'true' : 'false') + ';;';
           }
-          case 'vcard': {
-            const first = value('contactFirst'), last = value('contactLast');
-            const phone = value('contactPhone'), email = value('contactEmail');
-            const org = value('contactOrg'), url = value('contactUrl');
-            if (!first && !last && !phone && !email) throw new Error('Enter at least a name, phone number or email address.');
-            const lines = ['BEGIN:VCARD', 'VERSION:3.0', 'N:' + last + ';' + first + ';;;', 'FN:' + (first + ' ' + last).trim()];
-            if (phone) lines.push('TEL;TYPE=CELL:' + phone);
-            if (email) lines.push('EMAIL:' + email);
-            if (org) lines.push('ORG:' + org);
-            if (url) lines.push('URL:' + url);
-            lines.push('END:VCARD');
-            return lines.join('\n');
-          }
-          case 'email': {
-            const to = value('emailTo'), subject = $('emailSubject').value.trim(), body = $('emailBody').value.trim();
-            if (!to || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) throw new Error('Enter a valid recipient email address.');
-            return 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-          }
-          case 'phone': {
-            const phone = value('phoneInput');
-            if (!phone) throw new Error('Please enter a phone number.');
-            return 'tel:' + phone.replace(/[^\d+*#]/g, '');
-          }
-          case 'sms': {
-            const phone = value('smsPhone'), message = $('smsMessage').value.trim();
-            if (!phone) throw new Error('Please enter a phone number.');
-            return 'SMSTO:' + phone.replace(/[^\d+]/g, '') + ':' + message;
-          }
           default: throw new Error('Unsupported content type.');
         }
       }
 
+      function drawLogoOnCanvas() {
+        if (!state.logoImage) return;
+        const size = canvas.width;
+        const logoSize = size * Number($('qrLogoSize').value) / 100;
+        const padding = logoSize * 0.18;
+        const boxSize = logoSize + padding * 2;
+        const x = (size - boxSize) / 2;
+        const y = (size - boxSize) / 2;
+        const ctx = canvas.getContext('2d');
+        const radius = boxSize * 0.16;
+        ctx.save();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + boxSize, y, x + boxSize, y + boxSize, radius);
+        ctx.arcTo(x + boxSize, y + boxSize, x, y + boxSize, radius);
+        ctx.arcTo(x, y + boxSize, x, y, radius);
+        ctx.arcTo(x, y, x + boxSize, y, radius);
+        ctx.closePath();
+        ctx.fill();
+        const scale = Math.min(logoSize / state.logoImage.naturalWidth, logoSize / state.logoImage.naturalHeight);
+        const width = state.logoImage.naturalWidth * scale;
+        const height = state.logoImage.naturalHeight * scale;
+        ctx.drawImage(state.logoImage, (size - width) / 2, (size - height) / 2, width, height);
+        ctx.restore();
+      }
+
+      function loadLogo(dataUrl) {
+        return new Promise((resolve, reject) => {
+          const image = new Image();
+          image.onload = () => resolve(image);
+          image.onerror = () => reject(new Error('The selected logo image could not be loaded.'));
+          image.src = dataUrl;
+        });
+      }
       async function generate() {
         setError('');
         try {
@@ -99,6 +106,7 @@
             errorCorrectionLevel: $('qrLevel').value,
             color: { dark: $('qrForeground').value, light: $('qrBackground').value }
           });
+          drawLogoOnCanvas();
           state.content = content;
           state.generated = true;
           canvas.hidden = false;
@@ -140,11 +148,34 @@
       }
       async function downloadSvg() {
         try {
-          const svg = await QRCode.toString(state.content, {
+          let svg = await QRCode.toString(state.content, {
             type: 'svg', width: Number($('qrSize').value), margin: Number($('qrMargin').value),
             errorCorrectionLevel: $('qrLevel').value,
             color: { dark: $('qrForeground').value, light: $('qrBackground').value }
           });
+          if (state.logoDataUrl) {
+            const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
+            const root = doc.documentElement;
+            const vb = (root.getAttribute('viewBox') || '0 0 100 100').split(/[ ,]+/).map(Number);
+            const logoSize = Math.min(vb[2], vb[3]) * Number($('qrLogoSize').value) / 100;
+            const pad = logoSize * 0.18;
+            const box = logoSize + pad * 2;
+            const x = vb[0] + (vb[2] - box) / 2;
+            const y = vb[1] + (vb[3] - box) / 2;
+            const ns = 'http://www.w3.org/2000/svg';
+            const back = doc.createElementNS(ns, 'rect');
+            back.setAttribute('x', x); back.setAttribute('y', y);
+            back.setAttribute('width', box); back.setAttribute('height', box);
+            back.setAttribute('rx', box * 0.16); back.setAttribute('fill', '#ffffff');
+            const logo = doc.createElementNS(ns, 'image');
+            logo.setAttribute('href', state.logoDataUrl);
+            logo.setAttribute('x', vb[0] + (vb[2] - logoSize) / 2);
+            logo.setAttribute('y', vb[1] + (vb[3] - logoSize) / 2);
+            logo.setAttribute('width', logoSize); logo.setAttribute('height', logoSize);
+            logo.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+            root.appendChild(back); root.appendChild(logo);
+            svg = new XMLSerializer().serializeToString(root);
+          }
           download(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }), 'qr-code.svg');
         } catch (error) { setError('Could not create SVG: ' + error.message); }
       }
@@ -178,7 +209,9 @@
         $('urlInput').value = 'https://example.com';
         $('qrSize').value = '384'; $('qrMargin').value = '2'; $('qrLevel').value = 'M';
         $('wifiSecurity').value = 'WPA';
-        $('emailSubject').value = ''; $('emailBody').value = ''; $('smsMessage').value = ''; $('textCount').textContent = '0 / 2500';
+        $('qrLogoInput').value = ''; $('qrLogoSize').value = '20';
+        state.logoDataUrl = ''; state.logoImage = null;
+        $('qrLogoPreview').removeAttribute('src'); $('qrLogoPreviewRow').hidden = true;
         setType('url');
         state.content = ''; state.generated = false;
         canvas.hidden = true; $('emptyPreview').hidden = false;
@@ -196,13 +229,40 @@
         const active = app.querySelector('[data-form="' + state.type + '"]');
         if (active) active.querySelectorAll('input:not([type=color]):not([type=checkbox]), textarea').forEach((field) => { field.value = ''; });
         if (state.type === 'url') $('urlInput').value = '';
-        $('textCount').textContent = $('textInput').value.length + ' / 2500';
         setError(''); setStatus('Content cleared', false);
       });
-      $('textInput').addEventListener('input', () => { $('textCount').textContent = $('textInput').value.length + ' / 2500'; });
       ['qrSize', 'qrMargin', 'qrForeground', 'qrBackground', 'qrLevel'].forEach((id) => {
         $(id).addEventListener('change', () => { if (state.generated) generate(); });
       });
+      $('qrLogoInput').addEventListener('change', async (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
+          event.target.value = ''; setError('Please choose a PNG, JPG or WEBP image.'); return;
+        }
+        if (file.size > 2 * 1024 * 1024) {
+          event.target.value = ''; setError('Logo image must be 2 MB or smaller.'); return;
+        }
+        try {
+          const dataUrl = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = () => reject(new Error('Could not read the selected logo.'));
+            reader.readAsDataURL(file);
+          });
+          const image = await loadLogo(dataUrl);
+          state.logoDataUrl = dataUrl; state.logoImage = image;
+          $('qrLogoPreview').src = dataUrl; $('qrLogoPreviewRow').hidden = false;
+          setError('');
+          if (state.generated) await generate();
+        } catch (error) { setError(error.message); }
+      });
+      $('removeLogoButton').addEventListener('click', async () => {
+        $('qrLogoInput').value = ''; $('qrLogoPreview').removeAttribute('src');
+        $('qrLogoPreviewRow').hidden = true; state.logoDataUrl = ''; state.logoImage = null;
+        if (state.generated) await generate();
+      });
+      $('qrLogoSize').addEventListener('change', () => { if (state.generated) generate(); });
       buttons.png.addEventListener('click', downloadPng);
       buttons.svg.addEventListener('click', downloadSvg);
       buttons.copy.addEventListener('click', copyImage);
