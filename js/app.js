@@ -130,6 +130,7 @@
           canvas.hidden = false;
           $('emptyPreview').hidden = true;
           $('qrCompactImage').src = canvas.toDataURL('image/png');
+          updatePreviewCompactState();
           $('contentPreview').textContent = content;
           setActionsEnabled(true);
           setStatus('Generated', true);
