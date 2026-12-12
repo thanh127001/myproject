@@ -101,9 +101,11 @@
           const content = buildContent();
           const size = Number($('qrSize').value);
           const margin = Number($('qrMargin').value);
+          if (state.logoImage) $('qrLevel').value = 'H';
+          const correctionLevel = $('qrLevel').value;
           await QRCode.toCanvas(canvas, content, {
             width: size, margin: margin,
-            errorCorrectionLevel: $('qrLevel').value,
+            errorCorrectionLevel: correctionLevel,
             color: { dark: $('qrForeground').value, light: $('qrBackground').value }
           });
           drawLogoOnCanvas();
@@ -150,7 +152,7 @@
         try {
           let svg = await QRCode.toString(state.content, {
             type: 'svg', width: Number($('qrSize').value), margin: Number($('qrMargin').value),
-            errorCorrectionLevel: $('qrLevel').value,
+            errorCorrectionLevel: state.logoImage ? 'H' : $('qrLevel').value,
             color: { dark: $('qrForeground').value, light: $('qrBackground').value }
           });
           if (state.logoDataUrl) {
