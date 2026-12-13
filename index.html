@@ -23,17 +23,14 @@
     <div id="qrGeneratorApp" class="flex-grow-1 d-flex flex-column">
       <div class="d-flex flex-column gap-4">
         <section class="w-100" aria-label="Choose a function">
-          <div class="border rounded-4 bg-body p-3 p-md-4">
-            <div class="small text-secondary fw-semibold text-uppercase mb-3">1. Choose a function</div>
-            <div class="row row-cols-2 g-2" id="modeSelector">
-              <div class="col"><button class="btn btn-primary w-100 py-3" type="button" data-mode="generate" aria-pressed="true"><i class="bi bi-qr-code d-block fs-4 mb-1"></i>Generate QR</button></div>
-              <div class="col"><button class="btn btn-outline-primary w-100 py-3" type="button" data-mode="scan" aria-pressed="false"><i class="bi bi-camera d-block fs-4 mb-1"></i>Scan QR</button></div>
-            </div>
+          <div class="small text-secondary fw-semibold text-uppercase mb-3">1. Choose a function</div>
+          <div class="row row-cols-2 g-2" id="modeSelector">
+            <div class="col"><button class="btn btn-primary w-100 py-3" type="button" data-mode="generate" aria-pressed="true"><i class="bi bi-qr-code d-block fs-4 mb-1"></i>Generate QR</button></div>
+            <div class="col"><button class="btn btn-outline-primary w-100 py-3" type="button" data-mode="scan" aria-pressed="false"><i class="bi bi-camera d-block fs-4 mb-1"></i>Scan QR</button></div>
           </div>
         </section>
         <section class="w-100" aria-label="Selected function">
-          <div class="border rounded-4 bg-body p-3 p-md-4">
-            <div id="generatePanel">
+          <div id="generatePanel">
             <div class="small text-secondary fw-semibold text-uppercase mb-3">2. Choose content type</div>
             <div class="row row-cols-3 g-2 mb-4" id="typeSelector">
               <div class="col"><button class="btn btn-outline-primary w-100 h-100" type="button" data-type="url" aria-pressed="false"><span class="d-block fs-5 mb-1"><i class="bi bi-globe2" aria-hidden="true"></i></span>Website URL</button></div>
@@ -147,11 +144,10 @@
                 </div>
               </div>
             </div>
-          </div>
         </section>
 
         <section class="w-100" id="generatePreviewSection" aria-label="QR code preview">
-          <div class="border rounded-4 bg-body p-3 p-md-4 h-100 d-flex flex-column">
+          <div class="d-flex flex-column">
             <div class="d-flex justify-content-between align-items-center mb-3">
               <div><div class="small text-secondary fw-semibold text-uppercase mb-1">Live preview</div><h2 class="h5 fw-bold mb-0">Your QR code</h2></div>
               <span class="badge text-bg-success-subtle border border-success-subtle text-success-emphasis" id="statusBadge">Ready</span>
