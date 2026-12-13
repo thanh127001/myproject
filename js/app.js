@@ -282,7 +282,7 @@
     $('scanResult').value = '';
     setScanResultStatus('');
     $('openScanLinkButton').hidden = true;
-    $('clearScanQrButton').hidden = true;
+    $('clearScanQrButton').disabled = true;
     setScanImageStatus('QR image cleared. Choose a scanning method to get started.');
   }
 
@@ -331,7 +331,7 @@
       $('scanResult').value = '';
       $('scanResult').value = '';
       $('openScanLinkButton').hidden = true;
-      $('clearScanQrButton').hidden = true;
+      $('clearScanQrButton').disabled = true;
       setScanResultStatus('');
       setScanImageStatus('Invalid QR image', 'danger');
       return;
