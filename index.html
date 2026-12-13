@@ -25,17 +25,17 @@
         <section class="w-100" aria-label="Choose a function">
           <div class="small text-secondary fw-semibold text-uppercase mb-3">1. Choose a function</div>
           <div class="d-flex flex-wrap gap-2" id="modeSelector">
-            <button class="btn btn-primary py-2 px-3" type="button" data-mode="generate" aria-pressed="true"><i class="bi bi-qr-code d-block fs-4 mb-1"></i>Generate QR</button>
-            <button class="btn btn-outline-primary py-2 px-3" type="button" data-mode="scan" aria-pressed="false"><i class="bi bi-camera d-block fs-4 mb-1"></i>Scan QR</button>
+            <button class="btn btn-primary py-2 px-3" type="button" data-mode="generate" aria-pressed="true"><i class="bi bi-qr-code me-2" aria-hidden="true"></i>Generate QR</button>
+            <button class="btn btn-outline-primary py-2 px-3" type="button" data-mode="scan" aria-pressed="false"><i class="bi bi-camera me-2" aria-hidden="true"></i>Scan QR</button>
           </div>
         </section>
         <section class="w-100" aria-label="Selected function">
           <div id="generatePanel">
             <div class="small text-secondary fw-semibold text-uppercase mb-3">2. Choose content type</div>
             <div class="d-flex flex-wrap gap-2 mb-4" id="typeSelector">
-              <button class="btn btn-outline-primary" type="button" data-type="url" aria-pressed="false"><span class="d-block fs-5 mb-1"><i class="bi bi-globe2" aria-hidden="true"></i></span>Website URL</button>
-              <button class="btn btn-outline-primary" type="button" data-type="text" aria-pressed="false"><span class="d-block fs-5 mb-1"><i class="bi bi-fonts" aria-hidden="true"></i></span>Plain text</button>
-              <button class="btn btn-outline-primary" type="button" data-type="wifi" aria-pressed="false"><span class="d-block fs-5 mb-1"><i class="bi bi-wifi" aria-hidden="true"></i></span>Wi-Fi</button>
+              <button class="btn btn-outline-primary" type="button" data-type="url" aria-pressed="false"><i class="bi bi-globe2 me-2" aria-hidden="true"></i>Website URL</button>
+              <button class="btn btn-outline-primary" type="button" data-type="text" aria-pressed="false"><i class="bi bi-fonts me-2" aria-hidden="true"></i>Plain text</button>
+              <button class="btn btn-outline-primary" type="button" data-type="wifi" aria-pressed="false"><i class="bi bi-wifi me-2" aria-hidden="true"></i>Wi-Fi</button>
             </div>
             <div class="small text-secondary fw-semibold text-uppercase mb-3">3. Enter your content</div>
             <div class="form-section" data-form="url">
@@ -82,12 +82,12 @@
                 <div class="d-none d-flex align-items-center gap-3" id="qrLogoPreviewRow">
                   <img id="qrLogoPreview" alt="Selected logo preview" class="d-none border rounded-3 p-1" width="64" height="64"><span id="qrLogoPreviewPlaceholder" class="d-none border rounded-3 d-inline-flex align-items-center justify-content-center text-secondary flex-shrink-0 p-3" aria-hidden="true"><i class="bi bi-image fs-4"></i></span>
                   <div class="flex-grow-1 small text-secondary">Logo will be placed in the center of the QR code.</div>
-                  <button type="button" class="btn btn-outline-secondary btn-sm" id="removeLogoButton">Remove logo</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm" id="removeLogoButton"><i class="bi bi-trash me-1" aria-hidden="true"></i>Remove logo</button>
                 </div>
               </div>
             </div>
             <div class="d-flex flex-wrap align-items-center gap-2 mt-4">
-              <button type="button" class="btn btn-outline-secondary" id="clearButton">Clear content</button>
+              <button type="button" class="btn btn-outline-secondary" id="clearButton"><i class="bi bi-x-circle me-1" aria-hidden="true"></i>Clear content</button>
             </div>
             <div id="errorMessage" class="alert alert-danger mt-3 mb-0 py-2" role="alert" hidden></div>
             </div>
@@ -135,8 +135,8 @@
                     </div>
                     <div class="card-footer">
                       <div class="d-flex flex-wrap gap-2">
-                        <button type="button" class="btn btn-outline-primary btn-sm" id="copyScanResultButton">Copy result</button>
-                        <a class="btn btn-primary btn-sm" id="openScanLinkButton" href="#" target="_blank" rel="noopener noreferrer" hidden>Open link</a>
+                        <button type="button" class="btn btn-outline-primary btn-sm" id="copyScanResultButton"><i class="bi bi-clipboard me-1" aria-hidden="true"></i>Copy result</button>
+                        <a class="btn btn-primary btn-sm" id="openScanLinkButton" href="#" target="_blank" rel="noopener noreferrer" hidden><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>Open link</a>
                       </div>
                     </div>
                   </div>
@@ -156,7 +156,7 @@
               <canvas id="qrCanvas" class="w-100 h-100 border rounded bg-white" width="1024" height="1024" hidden aria-label="Generated QR code"></canvas>
             </div>
             <div class="mt-3">
-              <div class="d-flex justify-content-between align-items-center mb-2"><span class="fw-semibold small">Content preview</span><button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" id="copyContentButton" disabled>Copy content</button></div>
+              <div class="d-flex justify-content-between align-items-center mb-2"><span class="fw-semibold small">Content preview</span><button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" id="copyContentButton" disabled><i class="bi bi-clipboard me-1" aria-hidden="true"></i>Copy content</button></div>
               <div class="form-control bg-body-tertiary small text-break overflow-auto" id="contentPreview">No content generated yet.</div>
               <div class="row row-cols-2 g-2 mt-2"><div class="col d-grid">
                 <button type="button" class="btn btn-primary" id="downloadPngButton" disabled><i class="bi bi-download me-1" aria-hidden="true"></i>Download PNG</button></div>
