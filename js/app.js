@@ -192,7 +192,7 @@
     cameraStream = null;
     $('scanVideo').srcObject = null;
     $('cameraContainer').hidden = true;
-    $('cameraControls').hidden = true;
+    $('stopCameraButton').hidden = true;
     $('startCameraButton').disabled = false;
     if (!$('scanImagePreview').getAttribute('src')) $('scanImagePlaceholder').classList.remove('d-none');
   }
@@ -358,7 +358,7 @@
       const video = $('scanVideo');
       video.srcObject = cameraStream;
       $('cameraContainer').hidden = false;
-      $('cameraControls').hidden = false;
+      $('stopCameraButton').hidden = false;
       $('scanImagePreview').hidden = true;
       $('scanImagePlaceholder').classList.add('d-none');
       $('startCameraButton').disabled = true;
