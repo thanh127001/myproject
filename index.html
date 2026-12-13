@@ -22,13 +22,17 @@
     <!-- Standalone app: this entire element can be moved into an ASP.NET Razor Pages main element. -->
     <div id="qrGeneratorApp" class="flex-grow-1 d-flex flex-column">
       <div class="d-flex flex-column gap-4">
-        <section class="w-100" aria-label="QR code settings">
+        <section class="w-100" aria-label="Choose a function">
           <div class="border rounded-4 bg-body p-3 p-md-4">
             <div class="small text-secondary fw-semibold text-uppercase mb-3">1. Choose a function</div>
-            <div class="row row-cols-2 g-2 mb-4" id="modeSelector">
+            <div class="row row-cols-2 g-2" id="modeSelector">
               <div class="col"><button class="btn btn-primary w-100 py-3" type="button" data-mode="generate" aria-pressed="true"><i class="bi bi-qr-code d-block fs-4 mb-1"></i>Generate QR</button></div>
               <div class="col"><button class="btn btn-outline-primary w-100 py-3" type="button" data-mode="scan" aria-pressed="false"><i class="bi bi-camera d-block fs-4 mb-1"></i>Scan QR</button></div>
             </div>
+          </div>
+        </section>
+        <section class="w-100" aria-label="Selected function">
+          <div class="border rounded-4 bg-body p-3 p-md-4">
             <div id="generatePanel">
             <div class="small text-secondary fw-semibold text-uppercase mb-3">2. Choose content type</div>
             <div class="row row-cols-3 g-2 mb-4" id="typeSelector">
@@ -54,7 +58,7 @@
               <div class="form-check mt-3"><input class="form-check-input" type="checkbox" id="wifiHidden"><label class="form-check-label" for="wifiHidden">Hidden network</label></div>
             </div>
             <hr class="my-4">
-            <div class="small text-secondary fw-semibold text-uppercase mb-3">3. Customize your QR code</div>
+            <div class="small text-secondary fw-semibold text-uppercase mb-3">4. Customize your QR code</div>
             <div class="d-flex flex-column gap-3">
               <div class="w-100"><label for="qrSize" class="form-label fw-semibold">Image size</label><select id="qrSize" class="form-select"><option value="128">128 × 128 px</option><option value="256">256 × 256 px</option><option value="384">384 × 384 px</option><option value="512" selected>512 × 512 px</option><option value="640">640 × 640 px</option><option value="768">768 × 768 px</option><option value="896">896 × 896 px</option><option value="1024">1024 × 1024 px</option></select></div>
               <div class="w-100"><label for="qrBackground" class="form-label fw-semibold d-block">Background</label><input id="qrBackground" class="form-control form-control-color" type="color" value="#ffffff" title="QR background color"></div>
@@ -63,7 +67,7 @@
               <div class="w-100"><label for="qrLevel" class="form-label fw-semibold">Error correction</label><select id="qrLevel" class="form-select"><option value="L">Low (7%)</option><option value="M" selected>Medium (15%)</option><option value="Q">Quartile (25%)</option><option value="H">High (30%)</option></select><div class="small text-secondary mt-1">Higher correction can help the code remain readable if it is partly damaged. High correction is applied automatically when a center logo is added.</div></div>
             </div>
             <div class="mt-4">
-              <div class="small text-secondary fw-semibold text-uppercase mb-3">4. Add a center logo (optional)</div>
+              <div class="small text-secondary fw-semibold text-uppercase mb-3">5. Add a center logo (optional)</div>
               <div class="d-flex flex-column gap-3">
                 <div>
                   <label for="qrLogoInput" class="form-label fw-semibold">Choose logo image</label>
