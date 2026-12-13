@@ -290,6 +290,7 @@
   function showScanResult(value) {
     if (!value) return;
     stopCamera();
+    $('scanImagePlaceholder').classList.add('d-none');
     $('scanResult').value = value;
     $('clearScanQrButton').hidden = false;
     setScanResultStatus('QR code detected successfully.', 'success');
