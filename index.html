@@ -25,17 +25,17 @@
         <section class="w-100" aria-label="Choose a function">
           <div class="small text-secondary fw-semibold text-uppercase mb-3">1. Choose a function</div>
           <div class="d-flex flex-wrap gap-2" id="modeSelector">
-            <div class="col"><button class="btn btn-primary py-2 px-3" type="button" data-mode="generate" aria-pressed="true"><i class="bi bi-qr-code d-block fs-4 mb-1"></i>Generate QR</button></div>
-            <div class="col"><button class="btn btn-outline-primary py-2 px-3" type="button" data-mode="scan" aria-pressed="false"><i class="bi bi-camera d-block fs-4 mb-1"></i>Scan QR</button></div>
+            <button class="btn btn-primary py-2 px-3" type="button" data-mode="generate" aria-pressed="true"><i class="bi bi-qr-code d-block fs-4 mb-1"></i>Generate QR</button>
+            <button class="btn btn-outline-primary py-2 px-3" type="button" data-mode="scan" aria-pressed="false"><i class="bi bi-camera d-block fs-4 mb-1"></i>Scan QR</button>
           </div>
         </section>
         <section class="w-100" aria-label="Selected function">
           <div id="generatePanel">
             <div class="small text-secondary fw-semibold text-uppercase mb-3">2. Choose content type</div>
-            <div class="row row-cols-3 g-2 mb-4" id="typeSelector">
-              <div class="col"><button class="btn btn-outline-primary" type="button" data-type="url" aria-pressed="false"><span class="d-block fs-5 mb-1"><i class="bi bi-globe2" aria-hidden="true"></i></span>Website URL</button></div>
-              <div class="col"><button class="btn btn-outline-primary" type="button" data-type="text" aria-pressed="false"><span class="d-block fs-5 mb-1"><i class="bi bi-fonts" aria-hidden="true"></i></span>Plain text</button></div>
-              <div class="col"><button class="btn btn-outline-primary" type="button" data-type="wifi" aria-pressed="false"><span class="d-block fs-5 mb-1"><i class="bi bi-wifi" aria-hidden="true"></i></span>Wi-Fi</button></div>
+            <div class="d-flex flex-wrap gap-2 mb-4" id="typeSelector">
+              <button class="btn btn-outline-primary" type="button" data-type="url" aria-pressed="false"><span class="d-block fs-5 mb-1"><i class="bi bi-globe2" aria-hidden="true"></i></span>Website URL</button>
+              <button class="btn btn-outline-primary" type="button" data-type="text" aria-pressed="false"><span class="d-block fs-5 mb-1"><i class="bi bi-fonts" aria-hidden="true"></i></span>Plain text</button>
+              <button class="btn btn-outline-primary" type="button" data-type="wifi" aria-pressed="false"><span class="d-block fs-5 mb-1"><i class="bi bi-wifi" aria-hidden="true"></i></span>Wi-Fi</button>
             </div>
             <div class="small text-secondary fw-semibold text-uppercase mb-3">3. Enter your content</div>
             <div class="form-section" data-form="url">
@@ -94,7 +94,7 @@
             <div id="scanPanel" hidden>
               <div class="small text-secondary fw-semibold text-uppercase mb-3">2. Scan a QR code</div>
               <div class="d-flex flex-column gap-4">
-                <div class="w-100">
+                <div>
                   <div class="card">
                     <div class="card-header fw-semibold">QR image</div>
                     <div class="card-body">
@@ -126,7 +126,7 @@
                     </div>
                   </div>
                 </div>
-                <div class="w-100">
+                <div>
                   <div class="card">
                     <div class="card-header fw-semibold">Scanned content</div>
                     <div class="card-body">
