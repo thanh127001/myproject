@@ -225,9 +225,7 @@
   }
 
   function setScanImageStatus(message, type = 'normal') {
-    const status = $('scanStatus');
-    status.className = 'small mb-0' + (type === 'danger' ? ' text-danger' : type === 'success' ? ' text-success' : ' text-secondary');
-    status.textContent = message;
+    setScanResultStatus(message, type);
   }
 
   function setScanResultStatus(message, type = 'normal') {
@@ -352,7 +350,7 @@
       return;
     }
     if (typeof jsQR !== 'function') {
-      $('scanStatus').textContent = 'QR scanning library could not be loaded. Refresh the page and try again.';
+      setScanImageStatus('QR scanning library could not be loaded. Refresh the page and try again.', 'danger');
       return;
     }
     stopCamera();
