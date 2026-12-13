@@ -7,7 +7,7 @@
   const $ = (id) => app.querySelector('#' + id);
   const state = {
     mode: 'generate',
-    type: 'url',
+    type: 'text',
     content: '',
     generated: false,
     logoDataUrl: '',
@@ -31,6 +31,7 @@
 
   function setStatus(text, success = false) {
     const badge = $('statusBadge');
+    badge.hidden = !state.generated;
     badge.textContent = text;
     badge.className = success
       ? 'badge text-bg-success-subtle border border-success-subtle text-success-emphasis'
@@ -219,7 +220,7 @@
     $('qrLogoPreview').classList.add('d-none');
     $('qrLogoPreviewPlaceholder').classList.remove('d-none');
     $('qrLogoPreviewRow').classList.add('d-none');
-    setType('url');
+    setType('text');
     setOptionsEnabled(true);
     generateIfReady();
   }
