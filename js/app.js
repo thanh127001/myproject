@@ -250,6 +250,8 @@
   }
 
   function setMode(mode) {
+    if (!['generate', 'scan'].includes(mode)) return;
+    try { sessionStorage.setItem('selectedFunction', mode); } catch (_) {}
     if (mode === state.mode) return;
     state.generationId++;
     if (state.mode === 'generate') clearGeneratedPreview();
@@ -640,10 +642,17 @@
   buttons.print.addEventListener('click', printCode);
   buttons.content.addEventListener('click', copyContent);
 
-  // Initial state: generate a QR code automatically when the content is valid.
+  // Restore the selected function for this tab; all function options start at their defaults.
   const yearElement = document.getElementById('year');
   if (yearElement) yearElement.textContent = new Date().getFullYear();
   setOptionsEnabled(false);
   setActionsEnabled(false);
-  generateIfReady();
+
+  let initialMode = 'generate';
+  try {
+    const savedMode = sessionStorage.getItem('selectedFunction');
+    if (['generate', 'scan'].includes(savedMode)) initialMode = savedMode;
+  } catch (_) {}
+  if (initialMode !== 'generate') setMode(initialMode);
+  else generateIfReady();
 })();
