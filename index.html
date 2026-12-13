@@ -96,10 +96,11 @@
               <div class="row g-4">
                 <div class="col-12 col-lg-4">
                   <div class="d-flex flex-column gap-3">
-                    <div class="d-flex flex-wrap gap-2">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
                       <button type="button" class="btn btn-outline-primary" id="startCameraButton"><i class="bi bi-camera-video me-1" aria-hidden="true"></i>Camera</button>
                       <button type="button" class="btn btn-outline-primary" id="chooseScanImageButton"><i class="bi bi-image me-1" aria-hidden="true"></i>Choose image</button>
                       <button type="button" class="btn btn-outline-primary" id="pasteScanImageButton"><i class="bi bi-clipboard me-1" aria-hidden="true"></i>Clipboard</button>
+                      <button type="button" class="btn btn-outline-secondary ms-auto" id="clearScanQrButton" hidden><i class="bi bi-trash me-1" aria-hidden="true"></i>Clear QR</button>
                       <button type="button" class="btn btn-outline-secondary" id="stopCameraButton" hidden><i class="bi bi-stop-circle me-1" aria-hidden="true"></i>Stop camera</button>
                     </div>
                     <input type="file" id="scanImageInput" class="d-none" accept="image/*">
@@ -114,7 +115,6 @@
                         <div id="cameraContainer" class="position-absolute top-0 start-0 w-100 h-100" hidden>
                           <video id="scanVideo" class="w-100 h-100 object-fit-contain bg-dark" playsinline muted></video>
                         </div>
-                        <button type="button" class="btn btn-outline-secondary btn-sm position-absolute top-0 end-0 m-2 z-1" id="clearScanQrButton" hidden><i class="bi bi-trash me-1" aria-hidden="true"></i>Clear QR</button>
                       </div>
                       <div id="scanStatus" class="small text-secondary mt-2" role="status">Choose a scanning method to get started.</div>
                     </div>
