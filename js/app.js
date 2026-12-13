@@ -246,7 +246,8 @@
     $('scanResult').value = '';
     setScanResultStatus('');
     $('openScanLinkButton').hidden = true;
-    $('clearScanQrButton').hidden = true;
+    $('clearScanQrButton').disabled = true;
+    $('copyScanResultButton').disabled = true;
     setScanImageStatus('Choose a scanning method to get started.');
   }
 
@@ -292,7 +293,8 @@
     stopCamera();
     $('scanImagePlaceholder').classList.add('d-none');
     $('scanResult').value = value;
-    $('clearScanQrButton').hidden = false;
+    $('clearScanQrButton').disabled = false;
+    $('copyScanResultButton').disabled = false;
     setScanResultStatus('QR code detected successfully.', 'success');
     const link = $('openScanLinkButton');
     try {
